@@ -24,6 +24,15 @@ const server=createServer(async(req,res)=>{
     if(!isAllowedHost(host)){res.writeHead(403);res.end('Invalid host');return;}
     const proto=req.headers['x-forwarded-proto']==='https'?'https':'http';
     const url=new URL(req.url,`${proto}://${host}`);
+    // Canonical community origin; preserve legacy paths, queries and fragments.
+    if(url.hostname==='ksool.minibig.pw'){
+      const suffix=url.pathname==='/ksool'?'':url.pathname.startsWith('/ksool/')?url.pathname.slice(6):url.pathname;
+      res.writeHead(301,{Location:`https://community.minibig.pw/ksool${suffix||'/'}${url.search}`});res.end();return;
+    }
+    if(url.pathname==='/ksool'){
+      res.writeHead(301,{Location:`/ksool/${url.search}`});res.end();return;
+    }
+    if(url.pathname.startsWith('/ksool/'))url.pathname=url.pathname.slice(6);
     if(url.pathname.startsWith('/api/')){
       let body,bytes=0,chunks=[];
       if(!['GET','HEAD','OPTIONS'].includes(req.method)){
@@ -31,7 +40,7 @@ const server=createServer(async(req,res)=>{
       }
       const request=new Request(url,{method:req.method,headers:req.headers,body});
       const clientIp=String(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket.remoteAddress;
-      const response=await handleApi(request,{DB:db,STORAGE_LABEL:process.env.K_SERVICE?'Cloud Run SQLite':'SQLite local',CLIENT_IP:clientIp,GAME_ORIGINS:process.env.GAME_ORIGINS||'https://ksool.minibig.pw,https://play.ksool.minibig.pw',ADMIN_EMAILS:process.env.ADMIN_EMAILS||'',GEMINI_API_KEY:process.env.GEMINI_API_KEY||''});
+      const response=await handleApi(request,{DB:db,STORAGE_LABEL:process.env.K_SERVICE?'Cloud Run SQLite':'SQLite local',CLIENT_IP:clientIp,GAME_ORIGINS:process.env.GAME_ORIGINS||'https://community.minibig.pw,https://game.minibig.pw,https://ksool.minibig.pw,https://play.ksool.minibig.pw',ADMIN_EMAILS:process.env.ADMIN_EMAILS||'',GEMINI_API_KEY:process.env.GEMINI_API_KEY||''});
       res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));return;
     }
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}
@@ -43,7 +52,7 @@ const server=createServer(async(req,res)=>{
       'Content-Type':mime[extname(path)]||'application/octet-stream',
       'X-Content-Type-Options':'nosniff',
       'X-Frame-Options':'SAMEORIGIN',
-      'Content-Security-Policy':"frame-src 'self' https://play.ksool.minibig.pw https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagmanager.com https://www.google.com https://translate.google.com https://translate.googleapis.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
+      'Content-Security-Policy':"frame-src 'self' https://game.minibig.pw https://play.ksool.minibig.pw https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://www.googletagmanager.com https://www.google.com https://translate.google.com https://translate.googleapis.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
       'Cache-Control':'no-cache',
       'Referrer-Policy':'strict-origin-when-cross-origin'
     });

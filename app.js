@@ -11,18 +11,18 @@
   };
   const renderBodyWithSafeHelpLinks = rawText => {
     const escaped = esc(rawText);
-    return escaped.replace(/https:\/\/play\.ksool\.minibig\.pw\/\?help=([A-Za-z0-9_-]{4,500})/g, (full, token) => {
+    return escaped.replace(/https:\/\/(?:play\.ksool\.minibig\.pw\/|game\.minibig\.pw\/ksool\/)\?help=([A-Za-z0-9_-]{4,500})/g, (full, token) => {
       try {
-        const u = new URL(`https://play.ksool.minibig.pw/?help=${token}`);
-        if (u.protocol !== 'https:' || u.origin !== 'https://play.ksool.minibig.pw') return full;
+        const u = new URL(`https://game.minibig.pw/ksool/?help=${token}`);
+        if (u.protocol !== 'https:' || u.origin !== 'https://game.minibig.pw') return full;
         return `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer" class="text-link" style="font-weight:800;text-decoration:underline;">🆘 친구 SOS 도와주기 ↗</a>`;
       } catch (_) { return full; }
     });
   };
   const getSafeOAuthRedirectUrl = () => {
-    const allowed = new Set(['https://ksool.minibig.pw', 'http://localhost:8766', 'http://127.0.0.1:8766']);
-    const origin = (typeof location !== 'undefined' && allowed.has(location.origin)) ? location.origin : 'https://ksool.minibig.pw';
-    return `${origin}/`;
+    const allowed = new Set(['https://community.minibig.pw', 'http://localhost:8766', 'http://127.0.0.1:8766']);
+    const origin = (typeof location !== 'undefined' && allowed.has(location.origin)) ? location.origin : 'https://community.minibig.pw';
+    return `${origin}${origin === 'https://community.minibig.pw' ? '/ksool/' : '/'}`;
   };
   const uiIcon = (type,size=18) => {
     const paths={refresh:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 8a8 8 0 0 1 13-3l2 2M4 17l2 2a8 8 0 0 0 13-3"/>',up:'<path d="M7 10v11H3V10zm0 1 5-8c3 0 2 4 1 6h6c2 0 2 2 1 5l-2 7H7"/>',down:'<path d="M7 14V3H3v11zm0-1 5 8c3 0 2-4 1-6h6c2 0 2-2 1-5l-2-7H7"/>',comment:'<path d="M3 4h18v13H9l-6 4z"/>',flag:'<path d="M5 22V3m0 0c5-4 9 4 15 0v11c-6 4-10-4-15 0"/>',bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',arrowUpRight:'<path d="M6 18 18 6M6 6h12v12"/>',arrowDown:'<path d="M12 4v16m-7-7 7 7 7-7"/>',plus:'<path d="M12 4v16M4 12h16"/>',share:'<path d="M12 15V3m-5 5 5-5 5 5M5 12v8h14v-8"/>',heart:'<path d="M20.5 5.5c-3-3-6-1-8.5 1.5-2.5-2.5-5.5-4.5-8.5-1.5C-1 10 7 17 12 21c5-4 13-11 8.5-15.5z"/>',check:'<path d="m5 12 4 4L20 5"/>',flask:'<path d="M9 3h6m-5 0v7L4 20h16l-6-10V3M8 14h8"/>',close:'<path d="m5 5 14 14M5 19 19 5"/>',trash:'<path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',sparkles:'<path d="m12 3 3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/>'};
@@ -528,7 +528,7 @@
   let followGameMode = true;
   let currentGameMode = null;
   let progressEpoch = 0;
-  const gameOrigin = 'https://play.ksool.minibig.pw';
+  const gameOrigin = 'https://game.minibig.pw';
   let progressRequestId = crypto.randomUUID();
   let progressReceiver = window.KSoolProgressProtocol.createReceiver(progressRequestId);
   const hasLiveGame = () => lastGameMessageAt > 0 && Date.now() - lastGameMessageAt < 15000;
@@ -1826,7 +1826,7 @@
       ? queryFiltered
       : queryFiltered.filter(s => (s.lang || 'ko') === contentLangFilter);
     const spoilerBanner = hiddenSugCount > 0
-      ? `<div class="spoiler-shield" style="grid-column:1/-1;"><span>🔒 아직 해금하지 않은 재료가 포함된 추천 조합 <b>${hiddenSugCount}개</b>는 스포일러 방지를 위해 숨겨져 있습니다.</span><a href="https://play.ksool.minibig.pw/" target="_blank" rel="noopener noreferrer" style="font-weight:850;color:var(--ink);">게임에서 재료 해금하기 ↗</a></div>`
+      ? `<div class="spoiler-shield" style="grid-column:1/-1;"><span>🔒 아직 해금하지 않은 재료가 포함된 추천 조합 <b>${hiddenSugCount}개</b>는 스포일러 방지를 위해 숨겨져 있습니다.</span><a href="https://game.minibig.pw/ksool/" target="_blank" rel="noopener noreferrer" style="font-weight:850;color:var(--ink);">게임에서 재료 해금하기 ↗</a></div>`
       : '';
     grid.innerHTML = spoilerBanner + (matchingSuggestions.map(suggestionCard).join('') || `<div class="empty-state"><span>✧</span><h3>${esc(pt('emptySearchTitle'))}</h3><p>${esc(pt('emptySearchDesc'))}</p></div>`);
     bindCardActions(grid);
@@ -2111,7 +2111,7 @@
       const partialFormulaHtml = bbStage >= 2
         ? `<div class="detail-formula">${r.items.map((i, idx) => `<span class="detail-ingredient">${r.requires_order ? `<span class="detail-step">${idx + 1}</span>` : ''}${icon(ingredientFor(i), 26)}<span class="detail-ing-name">${esc(name(ingredientFor(i)))}</span>${bbStage >= 3 ? `<b class="detail-ratio">×${i.ratio}</b>` : `<b class="detail-ratio">?</b>`}</span>`).join('<span class="detail-plus">＋</span>')}</div>`
         : (bbStage === 1 ? `<p class="detail-note" style="margin:6px 0;">⚾ 1단계 힌트: 총 <b>${r.items.length}종류</b>의 재료가 들어갑니다.</p>` : '');
-      $('#recipe-detail').innerHTML=`<div class="detail-hero"><div class="detail-icon" style="display:grid;place-items:center;width:72px;height:72px;background:${imgOk ? cardColorForCategory(r.category) : '#e4e4e7'};font-size:2rem;">${imgOk ? icon(r, 56) : '🔒'}</div><div><small>${esc(r.formatted_number)} · ${esc(catLabel(r.category))}</small><h2>${esc(name(r))}</h2>${partialHints.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">${partialHints.map(h => `<span style="font-size:10px;font-weight:850;padding:2px 6px;border:1.5px solid var(--ink);background:var(--green);">${h}</span>`).join('')}</div>` : ''}</div></div>${descOk ? `<div class="neo-panel" style="background:#fef3c7;margin:10px 0;padding:10px 12px;font-size:12px;line-height:1.6;"><b>📝 해금된 설명 힌트</b><br>${esc(recipeHint(r))}</div>` : ''}${partialFormulaHtml}<div class="neo-panel" style="background:#f3f0e7; margin:10px 0; padding:10px 12px; font-size:12px; line-height:1.6;"><b>🔒 ${bbStage >= 3 ? '게임에서 직접 조합하면 도감이 완성됩니다!' : '미해금 레시피입니다.'}</b><br>${esc(modeName)} 모드에서 조합에 성공하거나 힌트를 더 열면 이 화면에 반영됩니다.</div>${storyHtml}<div class="detail-actions"><a class="button purple" href="https://play.ksool.minibig.pw/" target="_blank" rel="noopener noreferrer">🎮 K-술 플레이 ${uiIcon('arrowUpRight',16)}</a><button id="write-related" aria-label="팁 남기기">${uiIcon('plus',18)}</button></div>${related.length?`<h3 class="detail-subheading">관련 커뮤니티 팁 ${related.length}</h3>${related.map(p=>`<div class="detail-tips"><h4>${esc(p.title)}</h4><p>${renderBodyWithSafeHelpLinks(p.body)}</p></div>`).join('')}`:''}`;
+      $('#recipe-detail').innerHTML=`<div class="detail-hero"><div class="detail-icon" style="display:grid;place-items:center;width:72px;height:72px;background:${imgOk ? cardColorForCategory(r.category) : '#e4e4e7'};font-size:2rem;">${imgOk ? icon(r, 56) : '🔒'}</div><div><small>${esc(r.formatted_number)} · ${esc(catLabel(r.category))}</small><h2>${esc(name(r))}</h2>${partialHints.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">${partialHints.map(h => `<span style="font-size:10px;font-weight:850;padding:2px 6px;border:1.5px solid var(--ink);background:var(--green);">${h}</span>`).join('')}</div>` : ''}</div></div>${descOk ? `<div class="neo-panel" style="background:#fef3c7;margin:10px 0;padding:10px 12px;font-size:12px;line-height:1.6;"><b>📝 해금된 설명 힌트</b><br>${esc(recipeHint(r))}</div>` : ''}${partialFormulaHtml}<div class="neo-panel" style="background:#f3f0e7; margin:10px 0; padding:10px 12px; font-size:12px; line-height:1.6;"><b>🔒 ${bbStage >= 3 ? '게임에서 직접 조합하면 도감이 완성됩니다!' : '미해금 레시피입니다.'}</b><br>${esc(modeName)} 모드에서 조합에 성공하거나 힌트를 더 열면 이 화면에 반영됩니다.</div>${storyHtml}<div class="detail-actions"><a class="button purple" href="https://game.minibig.pw/ksool/" target="_blank" rel="noopener noreferrer">🎮 K-술 플레이 ${uiIcon('arrowUpRight',16)}</a><button id="write-related" aria-label="팁 남기기">${uiIcon('plus',18)}</button></div>${related.length?`<h3 class="detail-subheading">관련 커뮤니티 팁 ${related.length}</h3>${related.map(p=>`<div class="detail-tips"><h4>${esc(p.title)}</h4><p>${renderBodyWithSafeHelpLinks(p.body)}</p></div>`).join('')}`:''}`;
       bindCardActions($('#recipe-detail'));
       $('#write-related').onclick=()=>openCompose(id);
       openDialog($('#recipe-dialog'));
@@ -2120,7 +2120,7 @@
     const locDesc = recipeDesc(r);
     const locHint = recipeHint(r);
     const detailDesc = locDesc && locDesc !== locHint ? `<p class="detail-description">${esc(locDesc)}</p>` : '';
-    $('#recipe-detail').innerHTML=`<div class="detail-hero"><div class="detail-icon" style="background:${cardColorForCategory(r.category)};">${icon(r,64)}</div><div><small>${esc(r.formatted_number)} · ${esc(catLabel(r.category))}</small><h2>${esc(name(r))}</h2></div></div>${detailDesc}<div class="detail-formula">${r.items.map((i,index)=>`<span class="detail-ingredient">${r.requires_order?`<span class="detail-step">${index+1}</span>`:''}${icon(ingredientFor(i),28)}<span class="detail-ing-name">${esc(name(ingredientFor(i)))}</span><b class="detail-ratio">×${i.ratio}</b></span>`).join('<span class="detail-plus">＋</span>')}</div>${r.requires_order?`<p class="detail-note">${esc(pt('orderBadge'))}</p>`:''}${storyHtml}<div class="detail-actions"><a class="button purple" href="https://play.ksool.minibig.pw/" target="_blank" rel="noopener noreferrer">🎮 K-술 플레이 ${uiIcon('arrowUpRight',16)}</a><button data-bookmark="r:${id}" aria-label="공략 저장" aria-pressed="${bookmarks.has(`r:${id}`)}">${uiIcon('bookmark',18)}</button><button id="share-recipe" aria-label="공략 링크 공유">${uiIcon('share',18)}</button><button id="write-related" aria-label="팁 남기기">${uiIcon('plus',18)}</button></div>${related.length?`<h3 class="detail-subheading">팁 ${related.length}</h3>${related.map(p=>`<div class="detail-tips"><h4>${esc(p.title)}</h4><p>${renderBodyWithSafeHelpLinks(p.body)}</p></div>`).join('')}`:''}`;
+    $('#recipe-detail').innerHTML=`<div class="detail-hero"><div class="detail-icon" style="background:${cardColorForCategory(r.category)};">${icon(r,64)}</div><div><small>${esc(r.formatted_number)} · ${esc(catLabel(r.category))}</small><h2>${esc(name(r))}</h2></div></div>${detailDesc}<div class="detail-formula">${r.items.map((i,index)=>`<span class="detail-ingredient">${r.requires_order?`<span class="detail-step">${index+1}</span>`:''}${icon(ingredientFor(i),28)}<span class="detail-ing-name">${esc(name(ingredientFor(i)))}</span><b class="detail-ratio">×${i.ratio}</b></span>`).join('<span class="detail-plus">＋</span>')}</div>${r.requires_order?`<p class="detail-note">${esc(pt('orderBadge'))}</p>`:''}${storyHtml}<div class="detail-actions"><a class="button purple" href="https://game.minibig.pw/ksool/" target="_blank" rel="noopener noreferrer">🎮 K-술 플레이 ${uiIcon('arrowUpRight',16)}</a><button data-bookmark="r:${id}" aria-label="공략 저장" aria-pressed="${bookmarks.has(`r:${id}`)}">${uiIcon('bookmark',18)}</button><button id="share-recipe" aria-label="공략 링크 공유">${uiIcon('share',18)}</button><button id="write-related" aria-label="팁 남기기">${uiIcon('plus',18)}</button></div>${related.length?`<h3 class="detail-subheading">팁 ${related.length}</h3>${related.map(p=>`<div class="detail-tips"><h4>${esc(p.title)}</h4><p>${renderBodyWithSafeHelpLinks(p.body)}</p></div>`).join('')}`:''}`;
     bindCardActions($('#recipe-detail'));
     $('#share-recipe').onclick=()=>shareLink(new URL(`#recipe=${id}`,location.href).href,`${name(r)} 조합 공략 · 조합소`);
     $('#write-related').onclick=()=>openCompose(id);
