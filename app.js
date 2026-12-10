@@ -745,7 +745,7 @@
   let showManualCodeInput = false;
   const sectionOpenState = new Map();
   const isSectionOpen = (id, defaultOpen) => (sectionOpenState.has(id) ? sectionOpenState.get(id) : defaultOpen);
-  let activeTab = 'recipes', activeCategory = '전체', activeUnlockFilter = 'all', query = '', sort = 'number', limit = 16, showAnswers = true;
+  let activeTab = 'updates', activeCategory = '전체', activeUnlockFilter = 'all', query = '', sort = 'number', limit = 16, showAnswers = true;
   const revealedSpoilers = new Set();
   let toastTimer;
   const officialRecipeKeyMap = new Map(
@@ -923,6 +923,57 @@
     }
   }
   const UPDATE_LOGS = [
+    {
+      version: 'v2.9',
+      date: '2026-12-10',
+      title: {
+        ko: '[운영자 공지] 미니빅 스튜디오 포털 · 게임 소개 · 가이드 전면 개편',
+        en: '[Operator Notice] Minibig Studio Portal, Series Pages & Guide Overhaul',
+        ja: '[運営お知らせ] Minibig Studioポータル・ゲーム紹介・ガイド刷新',
+        'zh-CN': '[运营公告] Minibig Studio 门户、游戏介绍与指南全面升级',
+        'zh-TW': '[營運公告] Minibig Studio 入口、遊戲介紹與指南全面升級',
+        fr: '[Annonce] Refonte du portail Minibig Studio et des guides',
+        es: '[Aviso] Renovación del portal Minibig Studio y sus guías'
+      },
+      body: {
+        ko: '• 미니빅 스튜디오 공식 포털(minibig.pw)에 K-Sool · K-안주 · K-디저트 · K-김밥 4종 게임 소개 페이지를 신설했습니다.\n• 게임 내 실제 데이터·도트 GIF·타이쿤 수치를 바탕으로 에디토리얼 가이드를 정비하고, 레시피 번호(No.01~No.99)와 외부 링크를 정리했습니다.\n• 게시판과 추천 탭은 실제 플레이어 참여가 모일 때까지 정비 모드로 전환하고 업데이트 소식과 조합 공략 중심으로 운영합니다.',
+        en: '• Added dedicated game overview pages for K-Sool, K-Anju, K-Dessert, and K-Gimbap on minibig.pw.\n• Updated editorial guides with real in-game data, mixing/cooking GIFs, unified 99-recipe numbering (No.01–No.99), and cleaned up external links.\n• Streamlined this portal around operator patch notes and recipe guides while community discussions grow.'
+      }
+    },
+    {
+      version: 'v2.8',
+      date: '2026-12-08',
+      title: {
+        ko: '[운영자 패치노트] 레몬청 레시피 추가 & 레몬 토닉워터 정비 (총 99종)',
+        en: '[Patch Notes] Added Lemon Cheong Recipe & Lemon Tonic Water Update (99 Total)',
+        ja: '[パッチノート] レモン清レシピ追加＆レモントニックウォーター整備（全99種）',
+        'zh-CN': '[更新日志] 新增柠檬清配方并优化柠檬汤力水（共99种）',
+        'zh-TW': '[更新日誌] 新增檸檬清配方並最佳化檸檬通寧水（共99種）',
+        fr: '[Notes de mise à jour] Ajout du Lemon Cheong & ajustement Tonic Citron (99 recettes)',
+        es: '[Notas de parche] Nuevo Lemon Cheong y ajuste de Tónica de Limón (99 recetas)'
+      },
+      body: {
+        ko: '• 1단계 기초합성에 레몬청(레몬+설탕) 레시피를 새로 추가해 전체 도감이 99종이 되었습니다.\n• 레몬에이드 조합식을 레몬청 기반으로 개편하고, 토닉워터 명칭을 레몬 토닉워터로 명확히 수정했습니다.\n• 설정 화면의 커뮤니티 이동 링크 및 타이쿤 튜토리얼 완료 흐름을 함께 점검했습니다.',
+        en: '• Added Lemon Cheong (Lemon + Sugar) to Stage 1 base crafting, bringing the full recipe book to 99 items.\n• Updated Lemonade to craft from Lemon Cheong and clarified Lemon Tonic Water naming.'
+      }
+    },
+    {
+      version: 'v2.7',
+      date: '2026-12-04',
+      title: {
+        ko: '[운영자 패치노트] K-김밥 분식 출시 & 조리/제조 순서 규칙 적용',
+        en: '[Patch Notes] K-Gimbap Snack Bar Launch & Ingredient Order Rules',
+        ja: '[パッチノート] K-キンパ粉食リリース＆調理順序ルール導入',
+        'zh-CN': '[更新日志] K-紫菜包饭上线 & 加入顺序规则',
+        'zh-TW': '[更新日誌] K-紫菜包飯上線 & 加入順序規則',
+        fr: '[Notes de mise à jour] Lancement de K-Gimbap & règle d\'ordre des ingrédients',
+        es: '[Notas de parche] Lanzamiento de K-Gimbap y regla de orden de ingredientes'
+      },
+      body: {
+        ko: '• 미니빅 스튜디오 4번째 K-푸드 게임 K-김밥 분식(79종)을 공개했습니다.\n• K-Sool(고진감래주·과하주 등)과 K-안주·K-김밥에 재료 투입 순서를 구분하는 순서 규칙 UI를 적용했습니다.',
+        en: '• Launched Minibig Studio\'s 4th K-Food title, K-Gimbap Snack Bar (79 recipes).\n• Added ingredient-order rule guidance for order-sensitive recipes across the K-Food series.'
+      }
+    },
     {
       version: 'v2.6',
       date: '2026-11-25',
@@ -1838,6 +1889,10 @@
   function renderAffiliatePartners() {
     const sec = $('#affiliate-partners-section');
     if (!sec) return;
+    // Pause affiliate blocks on community portal during AdSense review
+    sec.hidden = true;
+    sec.innerHTML = '';
+    return;
     if (activeTab === 'admin') {
       sec.hidden = true;
       return;

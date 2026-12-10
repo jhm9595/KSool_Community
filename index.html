@@ -22,9 +22,9 @@
   <link rel="alternate" hreflang="fr" href="https://community.minibig.pw/ksool/?lang=fr">
   <link rel="alternate" hreflang="es" href="https://community.minibig.pw/ksool/?lang=es">
   <link rel="alternate" hreflang="x-default" href="https://community.minibig.pw/ksool/">
-  <!-- Google AdSense Ready Loader: Set KSOOL_ADSENSE_CLIENT to your 'ca-pub-XXXXXXXXXXXXXXXX' ID once approved -->
+  <!-- Google AdSense Loader disabled on community screen pending editorial review -->
   <script>
-    window.KSOOL_ADSENSE_CLIENT = 'ca-pub-3509429679243965';
+    window.KSOOL_ADSENSE_CLIENT = '';
     if (window.KSOOL_ADSENSE_CLIENT) {
       var adsMeta = document.createElement('meta');
       adsMeta.name = 'google-adsense-account';
@@ -57,7 +57,7 @@
   <header class="header">
     <div class="header-inner">
       <a class="brand" href="#home" aria-label="K-술 조합소 홈"><img src="assets/app_logo.png" alt="K-술" class="brand-logo-img"><strong id="brand-title">조합소</strong></a>
-      <nav aria-label="주 메뉴"><button data-nav="recipes" class="nav-active">조합</button><button data-nav="tips">커뮤니티</button><button data-nav="suggestions">추천</button><button data-nav="rankings">랭킹</button><button data-nav="updates">업데이트</button><a class="nav-blog-link" href="https://blog.minibig.pw/" target="_blank" rel="noopener noreferrer">블로그 ↗</a><button data-nav="saved" aria-label="저장한 조합"><span data-ui-icon="bookmark"></span> <span id="saved-count">0</span></button><button data-nav="admin" id="admin-nav-btn" hidden>⚙️ 관리</button></nav>
+      <nav aria-label="주 메뉴"><button data-nav="updates" class="nav-active">업데이트</button><button data-nav="recipes">조합</button><button data-nav="tips" hidden>커뮤니티</button><button data-nav="suggestions" hidden>추천</button><button data-nav="rankings" hidden>랭킹</button><a class="nav-blog-link" href="https://minibig.pw/" rel="noopener">미니빅 스튜디오</a><a class="nav-blog-link" href="https://blog.minibig.pw/" target="_blank" rel="noopener noreferrer">블로그 ↗</a><button data-nav="saved" aria-label="저장한 조합"><span data-ui-icon="bookmark"></span> <span id="saved-count">0</span></button><button data-nav="admin" id="admin-nav-btn" hidden>⚙️ 관리</button></nav>
       <div class="header-actions">
         <select id="portal-lang-select" aria-label="Language" class="lang-select">
           <option value="ko">한국어</option>
@@ -77,15 +77,15 @@
     </div>
   </header>
   <main class="page">
-    <section class="compact-banner" aria-label="조합 공략"><div><span class="banner-kicker">K-SOOL MIX CLUB</span><h1>조합, 한눈에.</h1></div><div class="banner-icons" aria-hidden="true"><span data-art="101"></span><b>＋</b><span data-art="102"></span><b>＝</b><span id="hero-recipe-icon"></span></div><span class="banner-count"><b id="recipe-total">84</b> RECIPES</span></section>
+    <section class="compact-banner" aria-label="조합 공략"><div><span class="banner-kicker">K-SOOL MIX CLUB</span><h1>조합, 한눈에.</h1></div><div class="banner-icons" aria-hidden="true"><span data-art="101"></span><b>＋</b><span data-art="102"></span><b>＝</b><span id="hero-recipe-icon"></span></div><span class="banner-count"><b id="recipe-total">99</b> RECIPES</span></section>
     <div class="content-layout" id="browse">
       <section class="main-content" aria-labelledby="list-title">
         <h2 id="list-title" class="visually-hidden">조합소 콘텐츠</h2>
         <div id="view-root"></div>
       </section>
     </div>
-    <section id="affiliate-partners-section" class="affiliate-partners-section" aria-label="추천 쇼핑 · 제휴 후원"></section>
-    <footer><span id="connection-status" hidden></span><nav aria-label="정책 및 안내" class="footer-links"><a href="about.html">About</a><span>·</span><a href="privacy.html">Privacy Policy</a><span>·</span><a href="terms.html">Terms</a></nav><div id="adsense-footer-slot" class="footer-ad" hidden></div></footer>
+    <section id="affiliate-partners-section" class="affiliate-partners-section" aria-label="추천 쇼핑 · 제휴 후원" hidden></section>
+    <footer><span id="connection-status" hidden></span><nav aria-label="정책 및 안내" class="footer-links"><a href="https://minibig.pw/">Minibig Studio</a><span>·</span><a href="https://minibig.pw/series/ksool.html">K-Sool 소개</a><span>·</span><a href="https://minibig.pw/about.html">About</a><span>·</span><a href="https://minibig.pw/privacy.html">Privacy Policy</a><span>·</span><a href="https://minibig.pw/terms.html">Terms</a></nav><div id="adsense-footer-slot" class="footer-ad" hidden></div></footer>
   </main>
   <aside class="game-dock" id="game-dock" aria-label="K-술 모바일 게임" hidden>
     <div class="game-dock-toolbar"><span class="game-live-dot" aria-hidden="true"></span><strong>K-술</strong><span class="game-dock-spacer"></span><a id="game-external-link" href="https://game.minibig.pw/ksool/" target="_blank" rel="noopener noreferrer" aria-label="게임 새 탭에서 열기"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button id="close-game-dock" aria-label="게임 패널 닫기"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
