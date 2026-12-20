@@ -967,6 +967,28 @@
   }
   const UPDATE_LOGS = [
     {
+      version: 'v3.0',
+      date: '2026-12-20',
+      title: {
+        ko: '[운영자 패치노트] K-푸드 4종 커뮤니티 통합 지원 & 오늘의 주문·패스포트 추가',
+        en: '[Patch Notes] All 4 K-Food Games on Community Portal & Daily Order / Passport Update',
+        ja: '[パッチノート] K-Food 4作品コミュニティ統合＆デイリー注文・パスポート追加',
+        'zh-CN': '[更新日志] 社区站支持全4款 K-Food 游戏 & 新增每日订单与护照功能',
+        'zh-TW': '[更新日誌] 社群站支援全4款 K-Food 遊戲 & 新增每日訂單與護照功能',
+        fr: '[Notes de mise à jour] Les 4 jeux K-Food sur le portail & Commande du jour / Passeport',
+        es: '[Notas de parche] Los 4 juegos K-Food en el portal & Pedido del día / Pasaporte'
+      },
+      body: {
+        ko: '• 커뮤니티 사이트 4종 게임 통합 지원\n  - K-술(99종)뿐 아니라 K-안주(75종)·K-디저트(79종)·K-김밥(79종) 도감과 스테이지 공략도 상단 게임 선택 메뉴에서 바로 전환해 볼 수 있습니다.\n• 게임 4종 오늘의 주문 · 패스포트 · 출석 스트릭 추가\n  - 전 시리즈에 오늘의 주문(Daily Order), 시리즈 패스포트, 출석 스트릭 및 무료 힌트 보상 흐름이 추가되었으며, 초보 스포일러 방지를 위해 레시피 3종 이상 해금 후 오늘의 주문이 열리도록 다듬었습니다.\n• iOS Safari 오디오 잠금 해제 & 스튜디오 글로벌 허브 개선\n  - iOS Safari 터치 시 사운드 활성화가 안정적으로 동작하도록 개선하고, 미니빅 스튜디오 영문 허브·인터랙티브 가이드·K-푸드 퀴즈를 반영했습니다.',
+        en: '• All 4 K-Food Games Now Supported on the Community Portal\n  - Switch effortlessly between K-Sool (99), K-Anju (75), K-Dessert (79), and K-Gimbap (79) recipe catalogs and stage guides from the header game switcher.\n• Daily Order, Series Passport & Streak Rewards Across All 4 Titles\n  - Added Daily Order puzzles, Series Passport, attendance streaks, and free hint rewards across the series—with spoiler-free unlocking after discovering 3 recipes.\n• iOS Safari Audio Fix & Global Hub Polish\n  - Improved touch audio unlocking on iOS Safari and launched the global EN hub, interactive guides, and K-Food quiz on minibig.pw.',
+        ja: '• コミュニティサイトで4作品すべての図鑑に対応\n  - K-酒（99種）に加え、K-おつまみ（75種）・K-デザート（79種）・K-キンパ（79種）の図鑑とステージ攻略を上部メニューから切り替えられます。\n• 全4作品に「今日の注文」・パスポート・連続ログイン報酬を追加\n  - デイリー注文やシリーズパスポート、無料ヒント報酬を追加し、ネタバレ防止のため3レシピ以上解放後に今日の注文が開くよう調整しました。\n• iOS Safariサウンド改善＆グローバルハブ拡充\n  - iOS Safariでのタッチ時音声解除を改善し、minibig.pwの英語ハブ・インタラクティブガイド・K-Foodクイズを公開しました。',
+        'zh-CN': '• 社区站全面支持 4 款 K-Food 游戏图鉴\n  - 除 K-酒（99种）外，现可通过顶部游戏切换菜单直接查看 K-下酒菜（75种）、K-甜点（79种）与 K-紫菜包饭（79种）的配方图鉴与关卡攻略。\n• 全系列新增每日订单、护照与连续签到奖励\n  - 4款游戏同步上线每日订单、系列护照、连击签到与免费提示奖励，并在解锁3个以上配方后才开启每日订单以防剧透。\n• iOS Safari 音频优化与全球英文中心上线\n  - 修复 iOS Safari 触控声音解锁问题，并在 minibig.pw 推出全球英文中心、互动指南与 K-Food 趣味测试。',
+        'zh-TW': '• 社群站全面支援 4 款 K-Food 遊戲圖鑑\n  - 除 K-酒（99種）外，現可透過頂部遊戲切換選單直接查看 K-下酒菜（75種）、K-甜點（79種）與 K-紫菜包飯（79種）的配方圖鑑與關卡攻略。\n• 全系列新增每日訂單、護照與連續簽到獎勵\n  - 4款遊戲同步上線每日訂單、系列護照、連擊簽到與免費提示獎勵，並在解鎖3個以上配方後才開啟每日訂單以防劇透。\n• iOS Safari 音訊最佳化與全球英文中心上線\n  - 修正 iOS Safari 觸控聲音解鎖問題，並在 minibig.pw 推出全球英文中心、互動指南與 K-Food 趣味測驗。',
+        fr: '• Prise en charge des 4 jeux K-Food sur le portail communautaire\n  - Passez facilement de K-Sool (99) à K-Anju (75), K-Dessert (79) et K-Gimbap (79) depuis le sélecteur en haut de page.\n• Commande du jour, Passeport & séries sur les 4 titres\n  - Ajout des commandes du jour, du passeport de série, des séries quotidiennes et des indices gratuits (débloqués après 3 recettes sans spoiler).\n• Audio iOS Safari & portail mondial\n  - Déblocage audio tactile amélioré sur iOS Safari et lancement du hub EN, des guides interactifs et du quiz K-Food sur minibig.pw.',
+        es: '• Los 4 juegos K-Food disponibles en el portal comunitario\n  - Cambia fácilmente entre K-Sool (99), K-Anju (75), K-Dessert (79) y K-Gimbap (79) desde el selector superior.\n• Pedido del día, Pasaporte y rachas en los 4 títulos\n  - Se añadieron pedidos diarios, pasaporte de la serie, rachas y pistas gratuitas (desbloqueadas tras descubrir 3 recetas sin spoilers).\n• Mejora de audio en iOS Safari y hub global\n  - Mejorado el desbloqueo de sonido táctil en iOS Safari y lanzado el hub en inglés, guías interactivas y quiz K-Food en minibig.pw.'
+      }
+    },
+    {
       version: 'v2.9',
       date: '2026-12-10',
       title: {
