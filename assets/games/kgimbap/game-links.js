@@ -1,0 +1,1 @@
+window.GAME_LINKS = {"partners":{},"items":{},"stories":{}};

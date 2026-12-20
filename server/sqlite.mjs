@@ -15,6 +15,9 @@ export function openDatabase(path){
   for(const tbl of ['posts','suggestions','comments']){
     try{sqlite.exec(`ALTER TABLE ${tbl} ADD COLUMN lang TEXT NOT NULL DEFAULT 'ko';`);}catch(_){}
   }
+  for(const tbl of ['posts','suggestions']){
+    try{sqlite.exec(`ALTER TABLE ${tbl} ADD COLUMN game_id TEXT NOT NULL DEFAULT 'ksool';`);}catch(_){}
+  }
   const affCount=sqlite.prepare('SELECT COUNT(*) AS cnt FROM affiliate_partners').get()?.cnt||0;
   if(affCount===0){
     const ins=sqlite.prepare('INSERT INTO affiliate_partners(id,enabled,sort_order,locales_json,icon,url,name_json,badge_json,desc_json,disclosure_json,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)');

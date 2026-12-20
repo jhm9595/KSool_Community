@@ -19,10 +19,27 @@
       } catch (_) { return full; }
     });
   };
+  const GAME_PROFILES = {
+    ksool: { id: 'ksool', kicker: 'K-SOOL MIX CLUB', short: { ko: 'K-술', en: 'K-Sool', ja: 'K-酒', 'zh-CN': 'K-酒', 'zh-TW': 'K-酒', fr: 'K-Sool', es: 'K-Sool' } },
+    kanju: { id: 'kanju', kicker: 'K-ANJU MIX CLUB', short: { ko: 'K-안주', en: 'K-Anju', ja: 'K-おつまみ', 'zh-CN': 'K-下酒菜', 'zh-TW': 'K-下酒菜', fr: 'K-Anju', es: 'K-Anju' } },
+    kdessert: { id: 'kdessert', kicker: 'K-DESSERT MIX CLUB', short: { ko: 'K-디저트', en: 'K-Dessert', ja: 'K-デザート', 'zh-CN': 'K-甜点', 'zh-TW': 'K-甜點', fr: 'K-Dessert', es: 'K-Dessert' } },
+    kgimbap: { id: 'kgimbap', kicker: 'K-GIMBAP MIX CLUB', short: { ko: 'K-김밥', en: 'K-Gimbap', ja: 'K-キンパ', 'zh-CN': 'K-紫菜包饭', 'zh-TW': 'K-紫菜包飯', fr: 'K-Gimbap', es: 'K-Gimbap' } }
+  };
+  const detectGameId = () => {
+    try {
+      const m = location.pathname.match(/^\/(ksool|kanju|kdessert|kgimbap)(?:\/|$)/);
+      if (m) return m[1];
+      const qp = new URLSearchParams(location.search).get('game');
+      if (qp && GAME_PROFILES[qp]) return qp;
+    } catch (_) {}
+    return 'ksool';
+  };
+  const GAME_ID = detectGameId();
+  const activeGameProfile = GAME_PROFILES[GAME_ID] || GAME_PROFILES.ksool;
   const getSafeOAuthRedirectUrl = () => {
     const allowed = new Set(['https://community.minibig.pw', 'http://localhost:8766', 'http://127.0.0.1:8766']);
     const origin = (typeof location !== 'undefined' && allowed.has(location.origin)) ? location.origin : 'https://community.minibig.pw';
-    return `${origin}${origin === 'https://community.minibig.pw' ? '/ksool/' : '/'}`;
+    return `${origin}/${GAME_ID}/`;
   };
   const uiIcon = (type,size=18) => {
     const paths={refresh:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 8a8 8 0 0 1 13-3l2 2M4 17l2 2a8 8 0 0 0 13-3"/>',up:'<path d="M7 10v11H3V10zm0 1 5-8c3 0 2 4 1 6h6c2 0 2 2 1 5l-2 7H7"/>',down:'<path d="M7 14V3H3v11zm0-1 5 8c3 0 2-4 1-6h6c2 0 2-2 1-5l-2-7H7"/>',comment:'<path d="M3 4h18v13H9l-6 4z"/>',flag:'<path d="M5 22V3m0 0c5-4 9 4 15 0v11c-6 4-10-4-15 0"/>',bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',arrowUpRight:'<path d="M6 18 18 6M6 6h12v12"/>',arrowDown:'<path d="M12 4v16m-7-7 7 7 7-7"/>',plus:'<path d="M12 4v16M4 12h16"/>',share:'<path d="M12 15V3m-5 5 5-5 5 5M5 12v8h14v-8"/>',heart:'<path d="M20.5 5.5c-3-3-6-1-8.5 1.5-2.5-2.5-5.5-4.5-8.5-1.5C-1 10 7 17 12 21c5-4 13-11 8.5-15.5z"/>',check:'<path d="m5 12 4 4L20 5"/>',flask:'<path d="M9 3h6m-5 0v7L4 20h16l-6-10V3M8 14h8"/>',close:'<path d="m5 5 14 14M5 19 19 5"/>',trash:'<path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',sparkles:'<path d="m12 3 3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/>'};
@@ -312,7 +329,7 @@
     }
   };
   const pt = k => (PORTAL_UI[portalLang] && PORTAL_UI[portalLang][k]) || PORTAL_UI.en[k] || k;
-  const catLabel = c => (PORTAL_UI[portalLang]?.cats?.[c]) || (PORTAL_UI.en?.cats?.[c]) || c;
+  const catLabel = c => gameI18n[portalLang]?.categories?.[c] || (PORTAL_UI[portalLang]?.cats?.[c]) || gameI18n.en?.categories?.[c] || (PORTAL_UI.en?.cats?.[c]) || c;
   const isDefaultKSoolStages = Array.isArray(data.stages) && data.stages.some(s => s.title === '길거리 무알콜 노점');
   const stageTitle = (step) => {
     const isTycoon = syncedProgress.mode === 'tycoon';
@@ -353,13 +370,13 @@
   };
   const ingredientFor = item => details.get(item.detail_id || item.detail_ingredient_id) || ingredients.get(item.ingredient_id);
   const colors = ['#d5f88a','#ffdb69','#bce8f0','#f5b9d1','#d3bffc','#ffb78b','#aeddc1','#c5d5fc','#f1e58a'];
-  const storageKey = 'ksool-external-community-draft-v1';
+  const storageKey = GAME_ID === 'ksool' ? 'ksool-external-community-draft-v1' : `ksool-external-community-draft-v1-${GAME_ID}`;
   let stored = {};
   try { stored = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch (_) {}
   let posts = [];
   let suggestions = [], serverConnected=false, refreshQueue=Promise.resolve();
   const api = async (path, options={}) => {
-    const response=await fetch('/api'+path,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json',...options.headers}});
+    const response=await fetch('/api'+path,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json','X-KSool-Game':GAME_ID,...options.headers}});
     const result=await response.json();if(!response.ok)throw new Error(result.error||'연결 실패');return result;
   };
   function syncCommunity(){const next=refreshQueue.then(loadCommunity);refreshQueue=next.catch(()=>{});return next;}
@@ -383,7 +400,7 @@
   }
   const bookmarks = new Set(Array.isArray(stored.bookmarks) ? stored.bookmarks.filter(i => typeof i === 'string') : []);
   const helpful = new Set(Array.isArray(stored.helpful) ? stored.helpful.filter(i => typeof i === 'string') : []);
-  const progressStorageKey = 'ksool-community-progress-v1';
+  const progressStorageKey = GAME_ID === 'ksool' ? 'ksool-community-progress-v1' : `ksool-community-progress-v1-${GAME_ID}`;
   const FREE_STARTER_INGREDIENTS = Array.isArray(data.free_starter_ids) && data.free_starter_ids.length ? data.free_starter_ids : [202, 206, 205, 701, 301];
   const normalizeRecIds = (arr) => (Array.isArray(arr) ? [...new Set(arr.map(v => Number(String(v).replace(/^rec:/, ''))).filter(n => byId.has(n)))] : []);
   const normalizeIngIds = (arr) => (Array.isArray(arr) ? arr.map(v => Number(String(v).replace(/^ing:/, ''))).filter(n => Number.isInteger(n) && n > 0) : []);
@@ -876,10 +893,36 @@
     document.documentElement.lang = portalLang;
     const sel = $('#portal-lang-select');
     if (sel) sel.value = portalLang;
+    const gameSwitcher = $('#game-switcher');
+    if (gameSwitcher) {
+      gameSwitcher.value = GAME_ID;
+      if (!gameSwitcher.dataset.bound) {
+        gameSwitcher.dataset.bound = '1';
+        gameSwitcher.onchange = () => {
+          const next = gameSwitcher.value;
+          if (GAME_PROFILES[next] && next !== GAME_ID) {
+            location.href = `/${next}/${location.search || ''}`;
+          }
+        };
+      }
+    }
+    const shortGameName = activeGameProfile.short[portalLang] || activeGameProfile.short.en || 'K-Sool';
     const brandTitleEl = $('#brand-title');
-    if (brandTitleEl) brandTitleEl.textContent = pt('brandTitle');
+    if (brandTitleEl) brandTitleEl.textContent = GAME_ID === 'ksool' ? pt('brandTitle') : `${shortGameName} ${pt('brandTitle')}`;
     const gameBtnLabel = $('#game-dock-btn-label');
-    if (gameBtnLabel) gameBtnLabel.textContent = pt('gameBtn');
+    if (gameBtnLabel) gameBtnLabel.textContent = shortGameName;
+    const dockTitleEl = $('.game-dock-toolbar strong');
+    if (dockTitleEl) dockTitleEl.textContent = shortGameName;
+    const kickerEl = $('.compact-banner .banner-kicker');
+    if (kickerEl) kickerEl.textContent = activeGameProfile.kicker;
+    const seriesLink = $('footer a[href*="minibig.pw/series/"]');
+    if (seriesLink) {
+      seriesLink.href = `https://minibig.pw/series/${GAME_ID}.html`;
+      seriesLink.textContent = portalLang === 'ko' ? `${shortGameName} 소개` : `${shortGameName} Guide`;
+    }
+    if (GAME_ID !== 'ksool') {
+      document.title = `${shortGameName} ${pt('brandTitle')} — Minibig Studio`;
+    }
     const gameToggleBtn = $('#toggle-game-dock');
     const gameDockEl = $('#game-dock');
     if (gameToggleBtn) {
@@ -2255,8 +2298,8 @@
   $('#recipe-total').textContent=recipes.length;
   syncFromSupabaseUser();
   loadRemoteGameData();
-  $('#hero-recipe-icon').innerHTML=icon(byId.get(1),48);
-  $$('[data-art]').forEach(el=>el.innerHTML=icon(ingredients.get(Number(el.dataset.art)),34));
+  $('#hero-recipe-icon').innerHTML=icon(byId.get(1) || recipes[0],48);
+  $$('[data-art]').forEach((el, idx)=>el.innerHTML=icon(ingredients.get(Number(el.dataset.art)) || data.ingredients_base[idx] || data.ingredients_base[0],34));
   $$('[data-ui-icon]').forEach(el=>el.innerHTML=uiIcon(el.dataset.uiIcon));
   $$('[data-nav]').forEach(b=>b.onclick=()=>switchTab(b.dataset.nav));
   $$('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab,false));

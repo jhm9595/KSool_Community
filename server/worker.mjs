@@ -1,30 +1,45 @@
-import catalog from './catalog.mjs';
+import catalogs from './catalogs.mjs';
 
-const ingredientMap = new Map(catalog.ingredients.map(i=>[i.ingredient_id,i]));
-const detailMap = new Map(catalog.details.map(i=>[i.detail_id,i]));
-const recipeIds = new Set(catalog.recipes.map(r=>r.recipe_id));
-const officialRecipeKeys = (() => {
+const VALID_GAMES = new Set(['ksool', 'kanju', 'kdessert', 'kgimbap']);
+function normalizeGameId(raw) {
+  const g = String(raw || '').trim().toLowerCase();
+  return VALID_GAMES.has(g) ? g : 'ksool';
+}
+function getRequestGameId(req, url) {
+  return normalizeGameId(req.headers.get('x-ksool-game') || url?.searchParams?.get('game'));
+}
+const catalogCtxCache = new Map();
+function getCatalogCtx(gameId = 'ksool') {
+  const gid = normalizeGameId(gameId);
+  if (catalogCtxCache.has(gid)) return catalogCtxCache.get(gid);
+  const cat = catalogs[gid] || catalogs.ksool;
+  const ingredientMap = new Map((cat.ingredients || []).map(i => [i.ingredient_id, i]));
+  const detailMap = new Map((cat.details || []).map(i => [i.detail_id, i]));
+  const recipeIds = new Set((cat.recipes || []).map(r => r.recipe_id));
   const byRec = new Map();
-  for (const ri of (catalog.recipe_ingredients || [])) {
+  for (const ri of (cat.recipe_ingredients || [])) {
     if (!byRec.has(ri.recipe_id)) byRec.set(ri.recipe_id, []);
     byRec.get(ri.recipe_id).push(ri);
   }
-  const map = new Map();
-  for (const r of catalog.recipes) {
+  const officialRecipeKeys = new Map();
+  for (const r of (cat.recipes || [])) {
     const items = byRec.get(r.recipe_id) || [];
     if (!items.length) continue;
     const key = items.map(i => `${i.ingredient_id}:${i.detail_ingredient_id||i.detail_id||0}@${i.ratio}`).sort().join('+');
-    map.set(key, r);
+    officialRecipeKeys.set(key, r);
   }
-  return map;
-})();
+  const ctx = { catalog: cat, ingredientMap, detailMap, recipeIds, officialRecipeKeys };
+  catalogCtxCache.set(gid, ctx);
+  return ctx;
+}
 const json = (data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const problem=(message,status=400)=>Object.assign(new Error(message),{status});
 const str=(value,min,max,label)=>{if(typeof value!=='string'||value.trim().length<min||value.trim().length>max)throw problem(`${label} 확인`);return value.trim();};
 const stmt=(env,sql,...args)=>env.DB.prepare(sql).bind(...args);
 const now=()=>Date.now();
 const cursor=(raw)=>{if(!raw)return [Number.MAX_SAFE_INTEGER,'~'];const [time,...id]=raw.split('|');return [Number(time)||Number.MAX_SAFE_INTEGER,id.join('|')||'~'];};
-export function normalizeItems(input){
+export function normalizeItems(input, gameId='ksool'){
+  const { ingredientMap, detailMap } = getCatalogCtx(gameId);
   if(!Array.isArray(input)||input.length<2||input.length>4)throw problem('게임 룰: 재료는 2~4종류까지 넣을 수 있습니다');
   const seen=new Set();
   const items=input.map(i=>{
@@ -38,7 +53,8 @@ export function normalizeItems(input){
   if(items.reduce((sum,i)=>sum+i.ratio,0)>10)throw problem('게임 룰: 총 재료 개수는 최대 10개입니다');
   return items;
 }
-function ensureNotOfficialRecipe(key){
+function ensureNotOfficialRecipe(key, gameId='ksool'){
+  const { officialRecipeKeys } = getCatalogCtx(gameId);
   const match=officialRecipeKeys.get(key);
   if(match)throw problem(`이미 공식 도감에 존재하는 조합입니다 (${match.formatted_number} ${match.display_name})`);
 }
@@ -133,14 +149,15 @@ function normalizeLang(raw,sample=''){
   if(/[a-zA-Z]/.test(sample))return 'en';
   return 'ko';
 }
-function suggestionInsert(env,items,lang='ko'){return stmt(env,'INSERT OR IGNORE INTO suggestions(suggestion_key,items_json,lang,created_at) VALUES(?,?,?,?)',buildKey(items),JSON.stringify(items),normalizeLang(lang),now());}
+function suggestionInsert(env,items,lang='ko',gameId='ksool'){return stmt(env,'INSERT OR IGNORE INTO suggestions(suggestion_key,items_json,lang,game_id,created_at) VALUES(?,?,?,?,?)',buildKey(items),JSON.stringify(items),normalizeLang(lang),normalizeGameId(gameId),now());}
 function voteInsert(env,target,actorId,type){if(!['UP','DOWN'].includes(type))throw problem('UP 또는 DOWN 필요');return stmt(env,'INSERT INTO votes(target_key,actor_id,direction) VALUES(?,?,?) ON CONFLICT(target_key,actor_id) DO UPDATE SET direction=excluded.direction',target,actorId,type);}
-async function suggestionList(env,actorId,url){
+async function suggestionList(env,actorId,url,gameId='ksool'){
   const [beforeTime,beforeKey]=cursor(url.searchParams.get('before'));
   const available=url.searchParams.has('available')?new Set(url.searchParams.get('available').split(',').filter(Boolean).map(Number)):null;
   const langFilter=url.searchParams.get('lang');
   const hasLang=langFilter&&VALID_LANGS.has(langFilter);
-  const {results}=await stmt(env,`SELECT s.*,(SELECT COUNT(*) FROM votes v WHERE v.target_key=s.suggestion_key AND v.direction='UP') AS upvotes,(SELECT COUNT(*) FROM votes v WHERE v.target_key=s.suggestion_key AND v.direction='DOWN') AS downvotes,m.direction AS my_vote FROM suggestions s LEFT JOIN votes m ON m.target_key=s.suggestion_key AND m.actor_id=? WHERE s.is_applied=0${hasLang?' AND COALESCE(s.lang,\'ko\')=?':''} AND (s.created_at<? OR (s.created_at=? AND s.suggestion_key<?)) ORDER BY s.created_at DESC,s.suggestion_key DESC LIMIT 201`,...(hasLang?[actorId,langFilter,beforeTime,beforeTime,beforeKey]:[actorId,beforeTime,beforeTime,beforeKey])).all();
+  const gid=normalizeGameId(gameId);
+  const {results}=await stmt(env,`SELECT s.*,(SELECT COUNT(*) FROM votes v WHERE v.target_key=s.suggestion_key AND v.direction='UP') AS upvotes,(SELECT COUNT(*) FROM votes v WHERE v.target_key=s.suggestion_key AND v.direction='DOWN') AS downvotes,m.direction AS my_vote FROM suggestions s LEFT JOIN votes m ON m.target_key=s.suggestion_key AND m.actor_id=? WHERE s.is_applied=0 AND COALESCE(s.game_id,'ksool')=?${hasLang?' AND COALESCE(s.lang,\'ko\')=?':''} AND (s.created_at<? OR (s.created_at=? AND s.suggestion_key<?)) ORDER BY s.created_at DESC,s.suggestion_key DESC LIMIT 201`,...(hasLang?[actorId,gid,langFilter,beforeTime,beforeTime,beforeKey]:[actorId,gid,beforeTime,beforeTime,beforeKey])).all();
   const page=results.slice(0,200);
   const userVotes={};
   const suggestions=page.map(s=>{if(s.my_vote)userVotes[s.suggestion_key]=s.my_vote;return {suggestion_key:s.suggestion_key,items:JSON.parse(s.items_json),lang:s.lang||'ko',upvotes:s.upvotes,downvotes:s.downvotes,is_applied:!!s.is_applied};}).filter(s=>!available||s.items.every(i=>available.has(i.ingredient_id)));
@@ -215,7 +232,8 @@ async function requireAdmin(req,env,perm=null){
   if(perm&&!user.isSuperAdmin&&!user.permissions.includes(perm))throw problem('해당 관리 권한이 없습니다',403);
   return user;
 }
-async function buildAgentRecipePrompt(items,env){
+async function buildAgentRecipePrompt(items,env,gameId='ksool'){
+  const { catalog, ingredientMap, detailMap } = getCatalogCtx(gameId);
   const nextId=Math.max(0,...catalog.recipes.map(r=>Number(r.recipe_id)||0))+1;
   const nextNum=Math.max(0,...catalog.recipes.map(r=>Number(r.recipe_number)||0))+1;
   const maxRatio=Math.max(...items.map(i=>i.ratio));
@@ -280,7 +298,7 @@ export async function handleApi(req,env){
   const allowed=new Set((env.GAME_ORIGINS||'').split(',').map(s=>s.trim()).filter(Boolean));
   const allowedOrigin=origin&&(origin===url.origin||allowed.has(origin));
   if(origin&&!allowedOrigin)return json({error:'허용되지 않은 출처'},403);
-  const cors={'Vary':'Origin','Access-Control-Allow-Methods':'GET,POST,PUT,PATCH,DELETE,OPTIONS','Access-Control-Allow-Headers':'Content-Type,Authorization','Access-Control-Allow-Credentials':'true'};
+  const cors={'Vary':'Origin','Access-Control-Allow-Methods':'GET,POST,PUT,PATCH,DELETE,OPTIONS','Access-Control-Allow-Headers':'Content-Type,Authorization,X-KSool-Game','Access-Control-Allow-Credentials':'true'};
   if(allowedOrigin)cors['Access-Control-Allow-Origin']=origin;
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
   let identity={id:'',cookie:null};
@@ -290,18 +308,19 @@ export async function handleApi(req,env){
     const mutating=['POST','PUT','DELETE'].includes(req.method);
     if(mutating||path==='/api/session')await limit(req,env,'all',120);
     identity=await actor(req,env,mutating||path==='/api/session');
+    const gameId=getRequestGameId(req,url);
     if(req.method==='GET'&&path==='/api/session')result=json({ok:true,anonymous:true});
-    else if(req.method==='GET'&&path==='/api/suggestions')result=json(await suggestionList(env,identity.id,url));
+    else if(req.method==='GET'&&path==='/api/suggestions')result=json(await suggestionList(env,identity.id,url,gameId));
     else if(req.method==='POST'&&path==='/api/suggestions'){
-      const body=await readBody(req);const items=normalizeItems(body.items||body.potSlots?.map(s=>({ingredient_id:s.baseId,detail_id:s.detailId||null,ratio:s.count})));
-      const key=buildKey(items);ensureNotOfficialRecipe(key);
+      const body=await readBody(req);const items=normalizeItems(body.items||body.potSlots?.map(s=>({ingredient_id:s.baseId,detail_id:s.detailId||null,ratio:s.count})),gameId);
+      const key=buildKey(items);ensureNotOfficialRecipe(key,gameId);
       const lang=normalizeLang(body.lang);
-      await env.DB.batch([suggestionInsert(env,items,lang),voteInsert(env,key,identity.id,'UP')]);
+      await env.DB.batch([suggestionInsert(env,items,lang,gameId),voteInsert(env,key,identity.id,'UP')]);
       result=json({suggestion_key:key,items,lang,...await countVotes(env,key,identity.id),is_applied:false},201);
     }else if(req.method==='PUT'&&path==='/api/votes'){
       const body=await readBody(req);let target;
       const batch=[];
-      if(body.items){const items=normalizeItems(body.items);target=buildKey(items);batch.push(suggestionInsert(env,items,body.lang));}
+      if(body.items){const items=normalizeItems(body.items,gameId);target=buildKey(items);batch.push(suggestionInsert(env,items,body.lang,gameId));}
       else if(body.suggestion_key){target=str(body.suggestion_key,1,300,'조합');if(!await stmt(env,'SELECT suggestion_key FROM suggestions WHERE suggestion_key=?',target).first())throw problem('조합 없음',404);}
       else if(body.post_id){const post=await stmt(env,'SELECT target_key FROM posts WHERE id=? AND deleted_at IS NULL',body.post_id).first();if(!post)throw problem('글 없음',404);target=post.target_key;}
       else throw problem('조합 또는 글 필요');
@@ -311,7 +330,7 @@ export async function handleApi(req,env){
       const [beforeTime,beforeId]=cursor(url.searchParams.get('before'));
       const langFilter=url.searchParams.get('lang');
       const hasLang=langFilter&&VALID_LANGS.has(langFilter);
-      const {results}=await stmt(env,`${postSelect} WHERE p.deleted_at IS NULL${hasLang?' AND COALESCE(p.lang,\'ko\')=?':''} AND (p.created_at<? OR (p.created_at=? AND p.id<?)) ORDER BY p.created_at DESC,p.id DESC LIMIT 101`,...(hasLang?[identity.id,langFilter,beforeTime,beforeTime,beforeId]:[identity.id,beforeTime,beforeTime,beforeId])).all();
+      const {results}=await stmt(env,`${postSelect} WHERE p.deleted_at IS NULL AND COALESCE(p.game_id,'ksool')=?${hasLang?' AND COALESCE(p.lang,\'ko\')=?':''} AND (p.created_at<? OR (p.created_at=? AND p.id<?)) ORDER BY p.created_at DESC,p.id DESC LIMIT 101`,...(hasLang?[identity.id,gameId,langFilter,beforeTime,beforeTime,beforeId]:[identity.id,gameId,beforeTime,beforeTime,beforeId])).all();
       result=json({posts:results.slice(0,100).map(p=>serializePost(p,identity.id)),nextBefore:results.length>100?`${results[99].created_at}|${results[99].id}`:null});
     }else if(req.method==='POST'&&path==='/api/posts'){
       await limit(req,env,'posts',10);
@@ -319,11 +338,12 @@ export async function handleApi(req,env){
       if(!['tip','experiment'].includes(b.kind))throw problem('글 종류 확인');
       const title=str(b.title,1,70,'제목'),body=str(b.body,1,1500,'내용'),author=str(b.author,1,16,'닉네임');
       const lang=normalizeLang(b.lang,`${title} ${body}`);
+      const { recipeIds } = getCatalogCtx(gameId);
       const recipeId=b.recipeId??null;if(recipeId!==null&&!recipeIds.has(recipeId))throw problem('공식 조합 확인');
       let key=null,batch=[];
-      if(b.kind==='experiment'){const items=normalizeItems(b.items);key=buildKey(items);ensureNotOfficialRecipe(key);batch.push(suggestionInsert(env,items,lang));}
+      if(b.kind==='experiment'){const items=normalizeItems(b.items,gameId);key=buildKey(items);ensureNotOfficialRecipe(key,gameId);batch.push(suggestionInsert(env,items,lang,gameId));}
       const target=key||`post:${id}`;
-      batch.push(stmt(env,'INSERT INTO posts(id,actor_id,kind,title,body,author,lang,recipe_id,suggestion_key,target_key,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)',id,identity.id,b.kind,title,body,author,lang,recipeId,key,target,time));
+      batch.push(stmt(env,'INSERT INTO posts(id,actor_id,kind,title,body,author,lang,game_id,recipe_id,suggestion_key,target_key,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',id,identity.id,b.kind,title,body,author,lang,gameId,recipeId,key,target,time));
       await env.DB.batch(batch);
       const row=await stmt(env,`${postSelect} WHERE p.id=?`,identity.id,id).first();
       result=json({post:serializePost(row,identity.id)},201);

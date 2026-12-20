@@ -29,23 +29,33 @@ const server=createServer(async(req,res)=>{
       const suffix=url.pathname==='/ksool'?'':url.pathname.startsWith('/ksool/')?url.pathname.slice(6):url.pathname;
       res.writeHead(301,{Location:`https://community.minibig.pw/ksool${suffix||'/'}${url.search}`});res.end();return;
     }
-    if(url.pathname==='/ksool'){
-      res.writeHead(301,{Location:`/ksool/${url.search}`});res.end();return;
+    const gameMatch=url.pathname.match(/^\/(ksool|kanju|kdessert|kgimbap)(?:\/(.*))?$/);
+    if(gameMatch&&!url.pathname.startsWith(`/${gameMatch[1]}/`)){
+      res.writeHead(301,{Location:`/${gameMatch[1]}/${url.search}`});res.end();return;
     }
-    if(url.pathname.startsWith('/ksool/'))url.pathname=url.pathname.slice(6);
+    const activeGame=gameMatch?gameMatch[1]:'';
+    if(gameMatch)url.pathname='/'+(gameMatch[2]||'');
     if(url.pathname.startsWith('/api/')){
       let body,bytes=0,chunks=[];
       if(!['GET','HEAD','OPTIONS'].includes(req.method)){
         for await(const chunk of req){bytes+=chunk.length;if(bytes>20000){res.writeHead(413);res.end('Too large');return;}chunks.push(chunk);}body=Buffer.concat(chunks);
       }
-      const request=new Request(url,{method:req.method,headers:req.headers,body});
+      const apiHeaders=new Headers(req.headers);
+      if(activeGame&&!apiHeaders.has('x-ksool-game'))apiHeaders.set('x-ksool-game',activeGame);
+      const request=new Request(url,{method:req.method,headers:apiHeaders,body});
       const clientIp=String(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket.remoteAddress;
       const response=await handleApi(request,{DB:db,STORAGE_LABEL:process.env.K_SERVICE?'Cloud Run SQLite':'SQLite local',CLIENT_IP:clientIp,GAME_ORIGINS:process.env.GAME_ORIGINS||'https://community.minibig.pw,https://game.minibig.pw,https://ksool.minibig.pw,https://play.ksool.minibig.pw',ADMIN_EMAILS:process.env.ADMIN_EMAILS||'',GEMINI_API_KEY:process.env.GEMINI_API_KEY||''});
       res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));return;
     }
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}
     const cleanPathname = decodeURIComponent(url.pathname === '/' ? '/index.html' : (url.pathname === '/part2-notify' || url.pathname === '/part2-notify/') ? '/part2-notify.html' : url.pathname);
-    const path=resolve(root,'.'+cleanPathname);
+    let path=resolve(root,'.'+cleanPathname);
+    if(activeGame&&cleanPathname.startsWith('/assets/')){
+      const gameAssetPath=resolve(root,'assets/games',activeGame,cleanPathname.slice(8));
+      if(gameAssetPath.startsWith(root+sep)){
+        try{if((await stat(gameAssetPath)).isFile())path=gameAssetPath;}catch(_){}
+      }
+    }
     if(!path.startsWith(root+sep)){res.writeHead(403);res.end();return;}
     const info=await stat(path);if(!info.isFile()){res.writeHead(404);res.end();return;}
     res.writeHead(200,{
