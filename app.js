@@ -900,7 +900,9 @@
       const k = b.dataset.nav;
       if (k !== 'saved' && PORTAL_UI[portalLang]?.[k]) b.textContent = pt(k);
     });
-    const blogLink = $('.nav-blog-link');
+    const studioLink = $('.nav-studio-link');
+    if (studioLink) studioLink.textContent = portalLang === 'ko' ? '미니빅 스튜디오' : 'Minibig Studio';
+    const blogLink = $('.nav-blog-link:not(.nav-studio-link)');
     if (blogLink) blogLink.textContent = pt('blog');
     const bannerEl = $('.compact-banner');
     if (bannerEl) bannerEl.hidden = activeTab !== 'recipes';
