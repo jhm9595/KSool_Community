@@ -57,7 +57,7 @@ async function syncGame(gameId, source) {
 
   const i18nContext = { window: { KSool: { I18N_LOCALES: {} } } };
   vm.createContext(i18nContext);
-  for (const langFile of ['ko.js', 'en.js', 'ja.js', 'zh-CN.js', 'zh-TW.js', 'fr.js', 'es.js', 'extra_locales.js', 'ui_completeness_locales.js', 'content_generated.js', 'theme_overrides.js']) {
+  for (const langFile of ['ko.js', 'en.js', 'ja.js', 'zh-CN.js', 'zh-TW.js', 'fr.js', 'es.js', 'extra_locales.js', 'ui_completeness_locales.js', 'tycoon_fix_locales.js', 'drink_expansion_locales.js', 'content_generated.js', 'theme_overrides.js']) {
     const fullPath = resolve(source, 'src/js/i18n', langFile);
     if (existsSync(fullPath)) {
       vm.runInContext(await readFile(fullPath, 'utf8'), i18nContext);
@@ -89,7 +89,9 @@ async function syncGame(gameId, source) {
   await copyFile(resolve(source, 'src/js/services/PixelIconRegistry.js'), resolve(gameAssetsDir, 'game-icons.js'));
   for (const assetFile of ['app_logo.png', 'favicon-32x32.png', 'favicon.png', 'app_icon_192.png']) {
     const srcAsset = resolve(source, 'assets', assetFile);
-    if (existsSync(srcAsset)) await copyFile(srcAsset, resolve(gameAssetsDir, assetFile));
+    const dstAsset = resolve(gameAssetsDir, assetFile);
+    if (gameId !== 'ksool' && assetFile === 'app_logo.png' && existsSync(dstAsset)) continue;
+    if (existsSync(srcAsset)) await copyFile(srcAsset, dstAsset);
   }
 
   if (gameId === 'ksool') {

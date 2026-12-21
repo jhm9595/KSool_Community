@@ -130,9 +130,9 @@
       colRank:'순위', colPlayer:'주모', colServed:'서빙', colEarnings:'매출', colCombo:'최대 콤보', colWave:'웨이브',
       topPostsTitle:'💬 인기 커뮤니티 팁', rankEmpty:'랭킹 데이터를 불러오는 중이거나 아직 등록된 기록이 없습니다.',
       savedToast:'저장 완료', unsavedToast:'저장 취소', copiedToast:'링크 복사 완료',
-      cats:{ '전체':'전체', '기초 재료':'기초 재료', '과일·편의점':'과일·편의점', '소맥·폭탄주':'소맥·폭탄주', '막걸리':'막걸리', '특산 명주':'특산 명주', '플레이 팁':'플레이 팁', '새 조합 제안':'새 조합 제안', '기초합성':'기초합성' },
+      cats:{ '전체':'전체', '기초 재료':'기초 재료', 'K-음료':'K-음료', '과일·편의점':'과일·편의점', '소맥·폭탄주':'소맥·폭탄주', '막걸리':'막걸리', '특산 명주':'특산 명주', '플레이 팁':'플레이 팁', '새 조합 제안':'새 조합 제안', '기초합성':'기초합성' },
       stagesTycoon:{ 1:'길거리 무알콜 노점', 2:'이모네 포장마차', 3:'골목 전통 주점', 4:'크래프트 비어 펍', 5:'스카이라인 라운지 바', 6:'사이버펑크 미래도시 바' },
-      stagesQuiz:{ 1:'기초 조합 (No.01~18)', 2:'소주·맥주 조합 (No.19~37)', 3:'전통주 조합 (No.38~55)', 4:'비율 조합 (No.56~67)', 5:'황금비율 조합 (No.68~77)', 6:'브랜드·특산 조합 (No.78~90)' },
+      stagesQuiz:{ 1:'기초 조합 (No.01~21)', 2:'소주·맥주 조합 (No.22~62)', 3:'전통주 조합 (No.63~90)', 4:'비율 조합 (No.91~110)', 5:'황금비율 조합 (No.111~122)', 6:'브랜드·특산 조합 (No.123~135)' },
       affiliateTitle:'🛍️ 추천 홈술 아이템 · 제휴 후원', affiliateVisit:'보러가기 ↗'
     },
     en: {
@@ -162,9 +162,9 @@
       colRank:'Rank', colPlayer:'Player', colServed:'Served', colEarnings:'Revenue', colCombo:'Max Combo', colWave:'Wave',
       topPostsTitle:'💬 Top Community Tips', rankEmpty:'Loading rankings or no records yet.',
       savedToast:'Saved', unsavedToast:'Removed', copiedToast:'Link copied',
-      cats:{ '전체':'All', '기초 재료':'Base', '과일·편의점':'Fruit & Store', '소맥·폭탄주':'Somaek & Bomb', '막걸리':'Makgeolli', '특산 명주':'Specialty', '플레이 팁':'Play Tips', '새 조합 제안':'New Combos', '기초합성':'Base Mix' },
+      cats:{ '전체':'All', '기초 재료':'Base', 'K-음료':'K-Drinks', '과일·편의점':'Fruit & Store', '소맥·폭탄주':'Somaek & Bomb', '막걸리':'Makgeolli', '특산 명주':'Specialty', '플레이 팁':'Play Tips', '새 조합 제안':'New Combos', '기초합성':'Base Mix' },
       stagesTycoon:{ 1:'Street Mocktail Stall', 2:'Auntie Pojangmacha', 3:'Alley Traditional Tavern', 4:'Craft Beer Pub', 5:'Skyline Lounge Bar', 6:'Cyberpunk Future Bar' },
-      stagesQuiz:{ 1:'Base Mixes (No.01~18)', 2:'Soju & Beer (No.19~37)', 3:'Traditional Brews (No.38~55)', 4:'Ratio Mixes (No.56~67)', 5:'Golden Ratios (No.68~77)', 6:'Brands & Specialties (No.78~90)' },
+      stagesQuiz:{ 1:'Base Mixes (No.01~21)', 2:'Soju & Beer (No.22~62)', 3:'Traditional Brews (No.63~90)', 4:'Ratio Mixes (No.91~110)', 5:'Golden Ratios (No.111~122)', 6:'Brands & Specialties (No.123~135)' },
       affiliateTitle:'🛍️ Recommended Home-Bar Items & Partners', affiliateVisit:'Visit ↗'
     },
     ja: {
@@ -194,9 +194,9 @@
       colRank:'順位', colPlayer:'店主', colServed:'提供', colEarnings:'売上', colCombo:'最大コンボ', colWave:'ウェーブ',
       topPostsTitle:'💬 人気のコミュニティヒント', rankEmpty:'ランキングを読み込み中、または記録がありません。',
       savedToast:'保存しました', unsavedToast:'保存を解除しました', copiedToast:'リンクをコピーしました',
-      cats:{ '전체':'すべて', '기초 재료':'基礎材料', '과일·편의점':'フルーツ・コンビニ', '소맥·폭탄주':'爆弾酒', '막걸리':'マッコリ', '특산 명주':'特産銘酒', '플레이 팁':'攻略ヒント', '새 조합 제안':'新調合提案', '기초합성':'基礎調合' },
+      cats:{ '전체':'すべて', '기초 재료':'基礎材料', 'K-음료':'K-ドリンク', '과일·편의점':'フルーツ・コンビニ', '소맥·폭탄주':'爆弾酒', '막걸리':'マッコリ', '특산 명주':'特産銘酒', '플레이 팁':'攻略ヒント', '새 조합 제안':'新調合提案', '기초합성':'基礎調合' },
       stagesTycoon:{ 1:'路上のノンアル屋台', 2:'おばちゃんの屋台', 3:'路地裏の伝統居酒屋', 4:'クラフトビアパブ', 5:'スカイラインラウンジバー', 6:'サイバーパンク未来バー' },
-      stagesQuiz:{ 1:'基礎調合 (No.01~18)', 2:'焼酎・ビール (No.19~37)', 3:'伝統酒 (No.38~55)', 4:'比率調合 (No.56~67)', 5:'黄金比率 (No.68~77)', 6:'ブランド・特産 (No.78~90)' },
+      stagesQuiz:{ 1:'基礎調合 (No.01~21)', 2:'焼酎・ビール (No.22~62)', 3:'伝統酒 (No.63~90)', 4:'比率調合 (No.91~110)', 5:'黄金比率 (No.111~122)', 6:'ブランド・特産 (No.123~135)' },
       affiliateTitle:'🛍️ おすすめ家飲みアイテム・提携ショップ', affiliateVisit:'ショップを見る ↗'
     },
     'zh-CN': {
@@ -226,9 +226,9 @@
       colRank:'排名', colPlayer:'掌柜', colServed:'上酒', colEarnings:'营收', colCombo:'最高连击', colWave:'波次',
       topPostsTitle:'💬 热门社区攻略', rankEmpty:'正在加载排行榜或暂无记录。',
       savedToast:'已收藏', unsavedToast:'已取消收藏', copiedToast:'已复制链接',
-      cats:{ '전체':'全部', '기초 재료':'基础材料', '과일·편의점':'水果·便利店', '소맥·폭탄주':'烧啤·炸弹酒', '막걸리':'马格利', '특산 명주':'特产名酒', '플레이 팁':'玩法技巧', '새 조합 제안':'新组合推荐', '기초합성':'基础合成' },
+      cats:{ '전체':'全部', '기초 재료':'基础材料', 'K-음료':'K-饮品', '과일·편의점':'水果·便利店', '소맥·폭탄주':'烧啤·炸弹酒', '막걸리':'马格利', '특산 명주':'特产名酒', '플레이 팁':'玩法技巧', '새 조합 제안':'新组合推荐', '기초합성':'基础合成' },
       stagesTycoon:{ 1:'街头无醇小摊', 2:'姨母布帐马车', 3:'胡同传统酒馆', 4:'精酿啤酒屋', 5:'天际线酒廊', 6:'赛博朋克未来酒吧' },
-      stagesQuiz:{ 1:'基础组合 (No.01~18)', 2:'烧酒·啤酒 (No.19~37)', 3:'传统酒 (No.38~55)', 4:'比例调酒 (No.56~67)', 5:'黄金比例 (No.68~77)', 6:'品牌·特产 (No.78~90)' },
+      stagesQuiz:{ 1:'基础组合 (No.01~21)', 2:'烧酒·啤酒 (No.22~62)', 3:'传统酒 (No.63~90)', 4:'比例调酒 (No.91~110)', 5:'黄金比例 (No.111~122)', 6:'品牌·特产 (No.123~135)' },
       affiliateTitle:'🛍️ 推荐居家微醺好物 · 合作赞助', affiliateVisit:'去看看 ↗'
     },
     'zh-TW': {
@@ -258,9 +258,9 @@
       colRank:'排名', colPlayer:'掌櫃', colServed:'上酒', colEarnings:'營收', colCombo:'最高連擊', colWave:'波次',
       topPostsTitle:'💬 熱門社群攻略', rankEmpty:'正在載入排行榜或尚無紀錄。',
       savedToast:'已收藏', unsavedToast:'已取消收藏', copiedToast:'已複製連結',
-      cats:{ '전체':'全部', '기초 재료':'基礎材料', '과일·편의점':'水果·便利店', '소맥·폭탄주':'燒啤·炸彈酒', '막걸리':'馬格利', '특산 명주':'特產名酒', '玩法技巧':'玩法技巧', '플레이 팁':'玩法技巧', '새 조합 제안':'新組合推薦', '기초합성':'基礎合成' },
+      cats:{ '전체':'全部', '기초 재료':'基礎材料', 'K-음료':'K-飲品', '과일·편의점':'水果·便利店', '소맥·폭탄주':'燒啤·炸彈酒', '막걸리':'馬格利', '특산 명주':'特產名酒', '玩法技巧':'玩法技巧', '플레이 팁':'玩法技巧', '새 조합 제안':'新組合推薦', '기초합성':'基礎合成' },
       stagesTycoon:{ 1:'街頭無醇小攤', 2:'姨母布帳馬車', 3:'巷弄傳統酒館', 4:'精釀啤酒屋', 5:'天際線酒廊', 6:'賽博龐克未來酒吧' },
-      stagesQuiz:{ 1:'基礎組合 (No.01~18)', 2:'燒酒·啤酒 (No.19~37)', 3:'傳統酒 (No.38~55)', 4:'比例調酒 (No.56~67)', 5:'黃金比例 (No.68~77)', 6:'品牌·特產 (No.78~90)' },
+      stagesQuiz:{ 1:'基礎組合 (No.01~21)', 2:'燒酒·啤酒 (No.22~62)', 3:'傳統酒 (No.63~90)', 4:'比例調酒 (No.91~110)', 5:'黃金比例 (No.111~122)', 6:'品牌·特產 (No.123~135)' },
       affiliateTitle:'🛍️ 推薦居家微醺好物 · 合作贊助', affiliateVisit:'去看看 ↗'
     },
     fr: {
@@ -290,9 +290,9 @@
       colRank:'Rang', colPlayer:'Joueur', colServed:'Servis', colEarnings:'Revenus', colCombo:'Combo max', colWave:'Vague',
       topPostsTitle:'💬 Astuces populaires', rankEmpty:'Chargement du classement ou aucun record.',
       savedToast:'Enregistré', unsavedToast:'Retiré', copiedToast:'Lien copié',
-      cats:{ '전체':'Tout', '기초 재료':'Base', '과일·편의점':'Fruits & Épicerie', '소맥·폭탄주':'Somaek & Bombes', '막걸리':'Makgeolli', '특산 명주':'Spécialités', '플레이 팁':'Astuces', '새 조합 제안':'Nouveaux combos', '기초합성':'Mélange de base' },
+      cats:{ '전체':'Tout', '기초 재료':'Base', 'K-음료':'K-Boissons', '과일·편의점':'Fruits & Épicerie', '소맥·폭탄주':'Somaek & Bombes', '막걸리':'Makgeolli', '특산 명주':'Spécialités', '플레이 팁':'Astuces', '새 조합 제안':'Nouveaux combos', '기초합성':'Mélange de base' },
       stagesTycoon:{ 1:'Stand sans alcool', 2:'Pojangmacha', 3:'Taverne traditionnelle', 4:'Pub artisanal', 5:'Skyline Lounge', 6:'Bar futuriste' },
-      stagesQuiz:{ 1:'Bases (No.01~18)', 2:'Soju & Bière (No.19~37)', 3:'Traditionnels (No.38~55)', 4:'Proportions (No.56~67)', 5:'Ratios d’or (No.68~77)', 6:'Spécialités (No.78~90)' },
+      stagesQuiz:{ 1:'Bases (No.01~21)', 2:'Soju & Bière (No.22~62)', 3:'Traditionnels (No.63~90)', 4:'Proportions (No.91~110)', 5:'Ratios d’or (No.111~122)', 6:'Spécialités (No.123~135)' },
       affiliateTitle:'🛍️ Boutique & Partenaires recommandés', affiliateVisit:'Découvrir ↗'
     },
     es: {
@@ -322,9 +322,9 @@
       colRank:'Puesto', colPlayer:'Jugador', colServed:'Servidos', colEarnings:'Ingresos', colCombo:'Combo máx.', colWave:'Oleada',
       topPostsTitle:'💬 Consejos populares', rankEmpty:'Cargando ranking o aún sin registros.',
       savedToast:'Guardado', unsavedToast:'Eliminado', copiedToast:'Enlace copiado',
-      cats:{ '전체':'Todo', '기초 재료':'Base', '과일·편의점':'Frutas y tienda', '소맥·폭탄주':'Somaek y bombas', '막걸리':'Makgeolli', '특산 명주':'Especialidades', '플레이 팁':'Consejos', '새 조합 제안':'Nuevos combos', '기초합성':'Mezcla base' },
+      cats:{ '전체':'Todo', '기초 재료':'Base', 'K-음료':'K-Bebidas', '과일·편의점':'Frutas y tienda', '소맥·폭탄주':'Somaek y bombas', '막걸리':'Makgeolli', '특산 명주':'Especialidades', '플레이 팁':'Consejos', '새 조합 제안':'Nuevos combos', '기초합성':'Mezcla base' },
       stagesTycoon:{ 1:'Puesto sin alcohol', 2:'Pojangmacha', 3:'Taberna tradicional', 4:'Pub artesanal', 5:'Skyline Lounge', 6:'Bar futurista' },
-      stagesQuiz:{ 1:'Bases (No.01~18)', 2:'Soju y cerveza (No.19~37)', 3:'Tradicionales (No.38~55)', 4:'Proporciones (No.56~67)', 5:'Ratios de oro (No.68~77)', 6:'Especialidades (No.78~90)' },
+      stagesQuiz:{ 1:'Bases (No.01~21)', 2:'Soju y cerveza (No.22~62)', 3:'Tradicionales (No.63~90)', 4:'Proporciones (No.91~110)', 5:'Ratios de oro (No.111~122)', 6:'Especialidades (No.123~135)' },
       affiliateTitle:'🛍️ Tienda y socios recomendados', affiliateVisit:'Ver ↗'
     }
   };
@@ -828,11 +828,16 @@
         if (activeUnlockFilter === 'locked' && unlocked) return false;
       }
       const category = r.category || '';
-      if (activeCategory === '기초 재료' && category !== '기초합성') return false;
-      if (activeCategory === '막걸리' && !category.includes('막걸리')) return false;
-      if (activeCategory === '소맥·폭탄주' && !category.includes('폭탄주')) return false;
-      if (activeCategory === '과일·편의점' && !category.includes('편의점')) return false;
-      if (activeCategory === '특산 명주' && category !== '특산명주') return false;
+      if (GAME_ID !== 'ksool') {
+        if (activeCategory !== '전체' && category !== activeCategory) return false;
+      } else {
+        if (activeCategory === '기초 재료' && category !== '기초합성') return false;
+        if (activeCategory === 'K-음료' && category !== 'K-음료') return false;
+        if (activeCategory === '막걸리' && !category.includes('막걸리')) return false;
+        if (activeCategory === '소맥·폭탄주' && !category.includes('폭탄주')) return false;
+        if (activeCategory === '과일·편의점' && !category.includes('편의점')) return false;
+        if (activeCategory === '특산 명주' && category !== '특산명주') return false;
+      }
       if (!query.trim()) return true;
       const searchable = unlocked
         ? `${name(r)} ${r.formatted_number} ${category} ${r.items.map(i => name(ingredientFor(i))).join(' ')}`
@@ -851,6 +856,7 @@
   function cardColorForCategory(cat) {
     const c = String(cat || '');
     if (c === '기초합성') return '#fef3c7';
+    if (c === 'K-음료' || c.includes('음료')) return '#dff5f2';
     if (c.includes('편의점')) return '#e2f3e7';
     if (c.includes('소맥') || c.includes('폭탄')) return '#fde7dc';
     if (c.includes('막걸리')) return '#e3effb';
@@ -901,6 +907,16 @@
         gameSwitcher.onchange = () => {
           const next = gameSwitcher.value;
           if (GAME_PROFILES[next] && next !== GAME_ID) {
+            try {
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'select_content', {
+                  content_type: 'community_game_switch',
+                  item_id: next,
+                  app_section: 'community',
+                  game_id: GAME_ID
+                });
+              }
+            } catch (_) {}
             location.href = `/${next}/${location.search || ''}`;
           }
         };
@@ -909,10 +925,18 @@
     const shortGameName = activeGameProfile.short[portalLang] || activeGameProfile.short.en || 'K-Sool';
     const brandTitleEl = $('#brand-title');
     if (brandTitleEl) brandTitleEl.textContent = GAME_ID === 'ksool' ? pt('brandTitle') : `${shortGameName} ${pt('brandTitle')}`;
+    const brandLinkEl = $('.brand');
+    if (brandLinkEl) brandLinkEl.setAttribute('aria-label', `${shortGameName} ${pt('brandTitle')}`);
+    const brandLogoEl = $('.brand-logo-img');
+    if (brandLogoEl) brandLogoEl.alt = shortGameName;
     const gameBtnLabel = $('#game-dock-btn-label');
     if (gameBtnLabel) gameBtnLabel.textContent = shortGameName;
     const dockTitleEl = $('.game-dock-toolbar strong');
     if (dockTitleEl) dockTitleEl.textContent = shortGameName;
+    const dockAsideEl = $('#game-dock');
+    if (dockAsideEl) dockAsideEl.setAttribute('aria-label', `${shortGameName} ${portalLang === 'ko' ? '모바일 게임' : 'Mobile Game'}`);
+    const dockFrameEl = $('#game-frame');
+    if (dockFrameEl) dockFrameEl.title = `${shortGameName} ${portalLang === 'ko' ? '게임 — 모바일 화면' : 'Game — Mobile View'}`;
     const kickerEl = $('.compact-banner .banner-kicker');
     if (kickerEl) kickerEl.textContent = activeGameProfile.kicker;
     const seriesLink = $('footer a[href*="minibig.pw/series/"]');
@@ -948,7 +972,7 @@
     const bannerEl = $('.compact-banner');
     if (bannerEl) bannerEl.hidden = activeTab !== 'recipes';
     const h1 = $('.compact-banner h1');
-    if (h1) h1.textContent = pt('heroTitle');
+    if (h1) h1.textContent = (GAME_ID !== 'ksool' && portalLang !== 'ko') ? `${shortGameName} Recipes.` : pt('heroTitle');
     const toolbarEl = $('.compact-toolbar');
     const showToolbar = !['rankings', 'updates', 'admin'].includes(activeTab);
     if (toolbarEl) toolbarEl.hidden = !showToolbar;
@@ -967,6 +991,28 @@
   }
   const UPDATE_LOGS = [
     {
+      version: 'v3.1',
+      date: '2026-12-20',
+      title: {
+        ko: '[운영자 패치노트] K-음료 36종 · 재료 12종 대규모 추가 (총 135종)',
+        en: '[Patch Notes] 36 New K-Drinks & 12 Ingredients Added (135 Total)',
+        ja: '[パッチノート] K-ドリンク36種・材料12種を大幅追加（全135種）',
+        'zh-CN': '[更新日志] 重磅新增 36 款 K-饮品与 12 种材料（共 135 种）',
+        'zh-TW': '[更新日誌] 重磅新增 36 款 K-飲品與 12 種材料（共 135 種）',
+        fr: '[Notes de mise à jour] 36 nouvelles K-Boissons & 12 ingrédients (135 au total)',
+        es: '[Notas de parche] 36 nuevas K-Bebidas y 12 ingredientes (135 en total)'
+      },
+      body: {
+        ko: '• K-술 도감에 전통차·카페·편의점 계열 K-음료 36종과 신규 재료 12종(총 84종)이 추가되어 전체 레시피가 135종으로 확장되었습니다.\n• 수정과(5가지)·쌍화차(6가지) 등 다재료 조합에 맞춰 4~6단계 최대 6종류 재료 조합과 도감 분류(K-음료) 필터를 지원합니다.\n• 신규 레시피 편입에 따라 도감 번호(No.01~No.135)와 단계 구성, 꿀 상점 배치(1단계)를 최신 게임 데이터에 맞춰 동기화했습니다.',
+        en: '• Added 36 K-Drinks (traditional teas, cafe & convenience-store drinks) and 12 new ingredients (84 total), expanding the catalog to 135 recipes.\n• Added the K-Drinks category filter and support for 5–6 ingredient recipes such as Sujeonggwa (5) and Ssanghwacha (6).\n• Synced updated recipe numbering (No.01–No.135), stage progression, and Stage 1 Honey shop placement.',
+        ja: '• 伝統茶・カフェ・コンビニ系のK-ドリンク36種と新材料12種（全84種）を追加し、図鑑が全135種に拡大しました。\n• 水正果（5種）・双和茶（6種）など最大6材料レシピと「K-ドリンク」カテゴリフィルターに対応しました。\n• 図鑑番号（No.01〜No.135）、ステージ構成、ハチミツのステージ1配置を最新データに同期しました。',
+        'zh-CN': '• 新增 36 款韩国传统茶与咖啡/便利店饮品（K-饮品）及 12 种新材料（共 84 种），图鉴扩展至 135 种。\n• 新增 K-饮品分类筛选，并支持水正果（5种）、双和茶（6种）等最多 6 种材料配方。\n• 同步最新编号（No.01~No.135）、阶段分布及蜂蜜移至第 1 阶段商店的调整。',
+        'zh-TW': '• 新增 36 款韓國傳統茶與咖啡/便利商店飲品（K-飲品）及 12 種新材料（共 84 種），圖鑑擴展至 135 種。\n• 新增 K-飲品分類篩選，並支援水正果（5種）、雙和茶（6種）等最多 6 種材料配方。\n• 同步最新編號（No.01~No.135）、階段分布及蜂蜜移至第 1 階段商店的調整。',
+        fr: '• Ajout de 36 K-Boissons (thés traditionnels, café et supérette) et 12 ingrédients (84 au total), portant le catalogue à 135 recettes.\n• Nouveau filtre K-Boissons et prise en charge des recettes à 5–6 ingrédients (Sujeonggwa, Ssanghwacha).\n• Synchronisation des numéros (No.01–No.135), étapes et déplacement du miel en boutique Étape 1.',
+        es: '• Añadidas 36 K-Bebidas (tés tradicionales, café y tienda) y 12 ingredientes nuevos (84 en total), ampliando el catálogo a 135 recetas.\n• Nuevo filtro K-Bebidas y soporte para recetas de 5–6 ingredientes como Sujeonggwa (5) y Ssanghwacha (6).\n• Sincronizados la numeración (No.01–No.135), las etapas y la miel en la tienda de Etapa 1.'
+      }
+    },
+    {
       version: 'v3.0',
       date: '2026-12-20',
       title: {
@@ -979,13 +1025,13 @@
         es: '[Notas de parche] Los 4 juegos K-Food en el portal & Pedido del día / Pasaporte'
       },
       body: {
-        ko: '• 커뮤니티 사이트 4종 게임 통합 지원\n  - K-술(99종)뿐 아니라 K-안주(75종)·K-디저트(79종)·K-김밥(79종) 도감과 스테이지 공략도 상단 게임 선택 메뉴에서 바로 전환해 볼 수 있습니다.\n• 게임 4종 오늘의 주문 · 패스포트 · 출석 스트릭 추가\n  - 전 시리즈에 오늘의 주문(Daily Order), 시리즈 패스포트, 출석 스트릭 및 무료 힌트 보상 흐름이 추가되었으며, 초보 스포일러 방지를 위해 레시피 3종 이상 해금 후 오늘의 주문이 열리도록 다듬었습니다.\n• iOS Safari 오디오 잠금 해제 & 스튜디오 글로벌 허브 개선\n  - iOS Safari 터치 시 사운드 활성화가 안정적으로 동작하도록 개선하고, 미니빅 스튜디오 영문 허브·인터랙티브 가이드·K-푸드 퀴즈를 반영했습니다.',
-        en: '• All 4 K-Food Games Now Supported on the Community Portal\n  - Switch effortlessly between K-Sool (99), K-Anju (75), K-Dessert (79), and K-Gimbap (79) recipe catalogs and stage guides from the header game switcher.\n• Daily Order, Series Passport & Streak Rewards Across All 4 Titles\n  - Added Daily Order puzzles, Series Passport, attendance streaks, and free hint rewards across the series—with spoiler-free unlocking after discovering 3 recipes.\n• iOS Safari Audio Fix & Global Hub Polish\n  - Improved touch audio unlocking on iOS Safari and launched the global EN hub, interactive guides, and K-Food quiz on minibig.pw.',
-        ja: '• コミュニティサイトで4作品すべての図鑑に対応\n  - K-酒（99種）に加え、K-おつまみ（75種）・K-デザート（79種）・K-キンパ（79種）の図鑑とステージ攻略を上部メニューから切り替えられます。\n• 全4作品に「今日の注文」・パスポート・連続ログイン報酬を追加\n  - デイリー注文やシリーズパスポート、無料ヒント報酬を追加し、ネタバレ防止のため3レシピ以上解放後に今日の注文が開くよう調整しました。\n• iOS Safariサウンド改善＆グローバルハブ拡充\n  - iOS Safariでのタッチ時音声解除を改善し、minibig.pwの英語ハブ・インタラクティブガイド・K-Foodクイズを公開しました。',
-        'zh-CN': '• 社区站全面支持 4 款 K-Food 游戏图鉴\n  - 除 K-酒（99种）外，现可通过顶部游戏切换菜单直接查看 K-下酒菜（75种）、K-甜点（79种）与 K-紫菜包饭（79种）的配方图鉴与关卡攻略。\n• 全系列新增每日订单、护照与连续签到奖励\n  - 4款游戏同步上线每日订单、系列护照、连击签到与免费提示奖励，并在解锁3个以上配方后才开启每日订单以防剧透。\n• iOS Safari 音频优化与全球英文中心上线\n  - 修复 iOS Safari 触控声音解锁问题，并在 minibig.pw 推出全球英文中心、互动指南与 K-Food 趣味测试。',
-        'zh-TW': '• 社群站全面支援 4 款 K-Food 遊戲圖鑑\n  - 除 K-酒（99種）外，現可透過頂部遊戲切換選單直接查看 K-下酒菜（75種）、K-甜點（79種）與 K-紫菜包飯（79種）的配方圖鑑與關卡攻略。\n• 全系列新增每日訂單、護照與連續簽到獎勵\n  - 4款遊戲同步上線每日訂單、系列護照、連擊簽到與免費提示獎勵，並在解鎖3個以上配方後才開啟每日訂單以防劇透。\n• iOS Safari 音訊最佳化與全球英文中心上線\n  - 修正 iOS Safari 觸控聲音解鎖問題，並在 minibig.pw 推出全球英文中心、互動指南與 K-Food 趣味測驗。',
-        fr: '• Prise en charge des 4 jeux K-Food sur le portail communautaire\n  - Passez facilement de K-Sool (99) à K-Anju (75), K-Dessert (79) et K-Gimbap (79) depuis le sélecteur en haut de page.\n• Commande du jour, Passeport & séries sur les 4 titres\n  - Ajout des commandes du jour, du passeport de série, des séries quotidiennes et des indices gratuits (débloqués après 3 recettes sans spoiler).\n• Audio iOS Safari & portail mondial\n  - Déblocage audio tactile amélioré sur iOS Safari et lancement du hub EN, des guides interactifs et du quiz K-Food sur minibig.pw.',
-        es: '• Los 4 juegos K-Food disponibles en el portal comunitario\n  - Cambia fácilmente entre K-Sool (99), K-Anju (75), K-Dessert (79) y K-Gimbap (79) desde el selector superior.\n• Pedido del día, Pasaporte y rachas en los 4 títulos\n  - Se añadieron pedidos diarios, pasaporte de la serie, rachas y pistas gratuitas (desbloqueadas tras descubrir 3 recetas sin spoilers).\n• Mejora de audio en iOS Safari y hub global\n  - Mejorado el desbloqueo de sonido táctil en iOS Safari y lanzado el hub en inglés, guías interactivas y quiz K-Food en minibig.pw.'
+        ko: '• 커뮤니티 사이트 4종 게임 통합 지원\n  - K-술(135종)뿐 아니라 K-안주(75종)·K-디저트(79종)·K-김밥(79종) 도감과 스테이지 공략도 상단 게임 선택 메뉴에서 바로 전환해 볼 수 있습니다.\n• 게임 4종 오늘의 주문 · 패스포트 · 출석 스트릭 추가\n  - 전 시리즈에 오늘의 주문(Daily Order), 시리즈 패스포트, 출석 스트릭 및 무료 힌트 보상 흐름이 추가되었으며, 초보 스포일러 방지를 위해 레시피 3종 이상 해금 후 오늘의 주문이 열리도록 다듬었습니다.\n• iOS Safari 오디오 잠금 해제 & 스튜디오 글로벌 허브 개선\n  - iOS Safari 터치 시 사운드 활성화가 안정적으로 동작하도록 개선하고, 미니빅 스튜디오 영문 허브·인터랙티브 가이드·K-푸드 퀴즈를 반영했습니다.',
+        en: '• All 4 K-Food Games Now Supported on the Community Portal\n  - Switch effortlessly between K-Sool (135), K-Anju (75), K-Dessert (79), and K-Gimbap (79) recipe catalogs and stage guides from the header game switcher.\n• Daily Order, Series Passport & Streak Rewards Across All 4 Titles\n  - Added Daily Order puzzles, Series Passport, attendance streaks, and free hint rewards across the series—with spoiler-free unlocking after discovering 3 recipes.\n• iOS Safari Audio Fix & Global Hub Polish\n  - Improved touch audio unlocking on iOS Safari and launched the global EN hub, interactive guides, and K-Food quiz on minibig.pw.',
+        ja: '• コミュニティサイトで4作品すべての図鑑に対応\n  - K-酒（135種）に加え、K-おつまみ（75種）・K-デザート（79種）・K-キンパ（79種）の図鑑とステージ攻略を上部メニューから切り替えられます。\n• 全4作品に「今日の注文」・パスポート・連続ログイン報酬を追加\n  - デイリー注文やシリーズパスポート、無料ヒント報酬を追加し、ネタバレ防止のため3レシピ以上解放後に今日の注文が開くよう調整しました。\n• iOS Safariサウンド改善＆グローバルハブ拡充\n  - iOS Safariでのタッチ時音声解除を改善し、minibig.pwの英語ハブ・インタラクティブガイド・K-Foodクイズを公開しました。',
+        'zh-CN': '• 社区站全面支持 4 款 K-Food 游戏图鉴\n  - 除 K-酒（135种）外，现可通过顶部游戏切换菜单直接查看 K-下酒菜（75种）、K-甜点（79种）与 K-紫菜包饭（79种）的配方图鉴与关卡攻略。\n• 全系列新增每日订单、护照与连续签到奖励\n  - 4款游戏同步上线每日订单、系列护照、连击签到与免费提示奖励，并在解锁3个以上配方后才开启每日订单以防剧透。\n• iOS Safari 音频优化与全球英文中心上线\n  - 修复 iOS Safari 触控声音解锁问题，并在 minibig.pw 推出全球英文中心、互动指南与 K-Food 趣味测试。',
+        'zh-TW': '• 社群站全面支援 4 款 K-Food 遊戲圖鑑\n  - 除 K-酒（135種）外，現可透過頂部遊戲切換選單直接查看 K-下酒菜（75種）、K-甜點（79種）與 K-紫菜包飯（79種）的配方圖鑑與關卡攻略。\n• 全系列新增每日訂單、護照與連續簽到獎勵\n  - 4款遊戲同步上線每日訂單、系列護照、連擊簽到與免費提示獎勵，並在解鎖3個以上配方後才開啟每日訂單以防劇透。\n• iOS Safari 音訊最佳化與全球英文中心上線\n  - 修正 iOS Safari 觸控聲音解鎖問題，並在 minibig.pw 推出全球英文中心、互動指南與 K-Food 趣味測驗。',
+        fr: '• Prise en charge des 4 jeux K-Food sur le portail communautaire\n  - Passez facilement de K-Sool (135) à K-Anju (75), K-Dessert (79) et K-Gimbap (79) depuis le sélecteur en haut de page.\n• Commande du jour, Passeport & séries sur les 4 titres\n  - Ajout des commandes du jour, du passeport de série, des séries quotidiennes et des indices gratuits (débloqués après 3 recettes sans spoiler).\n• Audio iOS Safari & portail mondial\n  - Déblocage audio tactile amélioré sur iOS Safari et lancement du hub EN, des guides interactifs et du quiz K-Food sur minibig.pw.',
+        es: '• Los 4 juegos K-Food disponibles en el portal comunitario\n  - Cambia fácilmente entre K-Sool (135), K-Anju (75), K-Dessert (79) y K-Gimbap (79) desde el selector superior.\n• Pedido del día, Pasaporte y rachas en los 4 títulos\n  - Se añadieron pedidos diarios, pasaporte de la serie, rachas y pistas gratuitas (desbloqueadas tras descubrir 3 recetas sin spoilers).\n• Mejora de audio en iOS Safari y hub global\n  - Mejorado el desbloqueo de sonido táctil en iOS Safari y lanzado el hub en inglés, guías interactivas y quiz K-Food en minibig.pw.'
       }
     },
     {
@@ -1130,11 +1176,15 @@
     `;
   }
   function updatesMarkup() {
+    const shortGameName = activeGameProfile.short[portalLang] || activeGameProfile.short.en || 'K-Sool';
+    const updatesHeading = GAME_ID === 'ksool'
+      ? pt('updateTitle')
+      : (portalLang === 'ko' ? `📢 ${shortGameName} · 미니빅 업데이트 소식` : `📢 ${shortGameName} & Minibig Updates`);
     const customList = dbUpdates.map(u => `<article class="neo-panel"><div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><span style="background:var(--coral); color:var(--ink); border:1.5px solid var(--ink); padding:2px 8px; font-size:11px; font-weight:800;">${esc(u.version)}</span><small style="color:var(--muted);">${esc(u.date)}</small></div><h4 style="margin:0 0 6px; font-size:15px; font-weight:850;">${esc(u.title)}</h4><p style="margin:0; font-size:12px; line-height:1.6; white-space:pre-wrap;">${esc(u.body)}</p></article>`).join('');
     return `
       <div class="updates-board" style="grid-column:1/-1; display:flex; flex-direction:column; gap:14px;">
         <div class="neo-panel" style="padding:12px 16px;">
-          <h3 style="margin:0; font-size:16px; font-weight:900;">${esc(pt('updateTitle'))}</h3>
+          <h3 style="margin:0; font-size:16px; font-weight:900;">${esc(updatesHeading)}</h3>
         </div>
         ${customList}
         ${UPDATE_LOGS.map(u => {
@@ -2012,7 +2062,9 @@
               content_type: 'affiliate_partner',
               item_id: link.dataset.affiliateId,
               item_name: link.dataset.affiliateName || link.dataset.affiliateId,
-              ad_type: 'affiliate_buy'
+              ad_type: 'affiliate_buy',
+              app_section: 'community',
+              game_id: GAME_ID
             });
           }
         } catch (_) {}
@@ -2117,7 +2169,9 @@
     }
 
     // Default: 'recipes' or 'saved'
-    const cats = ['전체', '기초 재료', '과일·편의점', '소맥·폭탄주', '막걸리', '특산 명주'];
+    const cats = GAME_ID === 'ksool'
+      ? ['전체', '기초 재료', 'K-음료', '과일·편의점', '소맥·폭탄주', '막걸리', '특산 명주']
+      : ['전체', ...new Set(recipes.map(r => r.category).filter(Boolean))];
     root.innerHTML = `
       ${progressSyncMarkup()}
       <div class="recipes-filter-bar">
@@ -2213,11 +2267,13 @@
   function openRecipe(id) {
     const r=byId.get(id);if(!r)return;
     const related=allPosts().filter(p=>p.recipeId===id);
-    const storyMap = gameLinks.stories?.[`rec:${id}`] || {};
+    const storyMap = GAME_ID === 'ksool' ? (gameLinks.stories?.[`rec:${id}`] || {}) : {};
     const storyUrl = safeHttpsUrl(storyMap[portalLang] || storyMap.en || storyMap.ko || '');
     const storyHtml = storyUrl
       ? `<a class="button sky" href="${esc(storyUrl)}" target="_blank" rel="noopener noreferrer" style="width:100%; justify-content:center; margin-top:10px; text-decoration:none;">${esc(pt('storyBtn'))} ↗</a>`
       : '';
+    const playGameUrl = `https://game.minibig.pw/${GAME_ID}/`;
+    const playGameLabel = `🎮 ${esc(activeGameProfile.short[portalLang] || activeGameProfile.short.en || 'K-Sool')} ${portalLang === 'ko' ? '플레이' : 'Play'}`;
     if (!isRecipeUnlocked(id)) {
       const modeName = syncedProgress.mode === 'tycoon' ? pt('modeTycoon') : pt('modeQuiz');
       const imgOk = isImageUnlocked(id);
@@ -2231,7 +2287,7 @@
       const partialFormulaHtml = bbStage >= 2
         ? `<div class="detail-formula">${r.items.map((i, idx) => `<span class="detail-ingredient">${r.requires_order ? `<span class="detail-step">${idx + 1}</span>` : ''}${icon(ingredientFor(i), 26)}<span class="detail-ing-name">${esc(name(ingredientFor(i)))}</span>${bbStage >= 3 ? `<b class="detail-ratio">×${i.ratio}</b>` : `<b class="detail-ratio">?</b>`}</span>`).join('<span class="detail-plus">＋</span>')}</div>`
         : (bbStage === 1 ? `<p class="detail-note" style="margin:6px 0;">⚾ 1단계 힌트: 총 <b>${r.items.length}종류</b>의 재료가 들어갑니다.</p>` : '');
-      $('#recipe-detail').innerHTML=`<div class="detail-hero"><div class="detail-icon" style="display:grid;place-items:center;width:72px;height:72px;background:${imgOk ? cardColorForCategory(r.category) : '#e4e4e7'};font-size:2rem;">${imgOk ? icon(r, 56) : '🔒'}</div><div><small>${esc(r.formatted_number)} · ${esc(catLabel(r.category))}</small><h2>${esc(name(r))}</h2>${partialHints.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">${partialHints.map(h => `<span style="font-size:10px;font-weight:850;padding:2px 6px;border:1.5px solid var(--ink);background:var(--green);">${h}</span>`).join('')}</div>` : ''}</div></div>${descOk ? `<div class="neo-panel" style="background:#fef3c7;margin:10px 0;padding:10px 12px;font-size:12px;line-height:1.6;"><b>📝 해금된 설명 힌트</b><br>${esc(recipeHint(r))}</div>` : ''}${partialFormulaHtml}<div class="neo-panel" style="background:#f3f0e7; margin:10px 0; padding:10px 12px; font-size:12px; line-height:1.6;"><b>🔒 ${bbStage >= 3 ? '게임에서 직접 조합하면 도감이 완성됩니다!' : '미해금 레시피입니다.'}</b><br>${esc(modeName)} 모드에서 조합에 성공하거나 힌트를 더 열면 이 화면에 반영됩니다.</div>${storyHtml}<div class="detail-actions"><a class="button purple" href="https://game.minibig.pw/ksool/" target="_blank" rel="noopener noreferrer">🎮 K-술 플레이 ${uiIcon('arrowUpRight',16)}</a><button id="write-related" aria-label="팁 남기기">${uiIcon('plus',18)}</button></div>${related.length?`<h3 class="detail-subheading">관련 커뮤니티 팁 ${related.length}</h3>${related.map(p=>`<div class="detail-tips"><h4>${esc(p.title)}</h4><p>${renderBodyWithSafeHelpLinks(p.body)}</p></div>`).join('')}`:''}`;
+      $('#recipe-detail').innerHTML=`<div class="detail-hero"><div class="detail-icon" style="display:grid;place-items:center;width:72px;height:72px;background:${imgOk ? cardColorForCategory(r.category) : '#e4e4e7'};font-size:2rem;">${imgOk ? icon(r, 56) : '🔒'}</div><div><small>${esc(r.formatted_number)} · ${esc(catLabel(r.category))}</small><h2>${esc(name(r))}</h2>${partialHints.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">${partialHints.map(h => `<span style="font-size:10px;font-weight:850;padding:2px 6px;border:1.5px solid var(--ink);background:var(--green);">${h}</span>`).join('')}</div>` : ''}</div></div>${descOk ? `<div class="neo-panel" style="background:#fef3c7;margin:10px 0;padding:10px 12px;font-size:12px;line-height:1.6;"><b>📝 해금된 설명 힌트</b><br>${esc(recipeHint(r))}</div>` : ''}${partialFormulaHtml}<div class="neo-panel" style="background:#f3f0e7; margin:10px 0; padding:10px 12px; font-size:12px; line-height:1.6;"><b>🔒 ${bbStage >= 3 ? '게임에서 직접 조합하면 도감이 완성됩니다!' : '미해금 레시피입니다.'}</b><br>${esc(modeName)} 모드에서 조합에 성공하거나 힌트를 더 열면 이 화면에 반영됩니다.</div>${storyHtml}<div class="detail-actions"><a class="button purple" href="${playGameUrl}" target="_blank" rel="noopener noreferrer">${playGameLabel} ${uiIcon('arrowUpRight',16)}</a><button id="write-related" aria-label="팁 남기기">${uiIcon('plus',18)}</button></div>${related.length?`<h3 class="detail-subheading">관련 커뮤니티 팁 ${related.length}</h3>${related.map(p=>`<div class="detail-tips"><h4>${esc(p.title)}</h4><p>${renderBodyWithSafeHelpLinks(p.body)}</p></div>`).join('')}`:''}`;
       bindCardActions($('#recipe-detail'));
       $('#write-related').onclick=()=>openCompose(id);
       openDialog($('#recipe-dialog'));
@@ -2240,7 +2296,7 @@
     const locDesc = recipeDesc(r);
     const locHint = recipeHint(r);
     const detailDesc = locDesc && locDesc !== locHint ? `<p class="detail-description">${esc(locDesc)}</p>` : '';
-    $('#recipe-detail').innerHTML=`<div class="detail-hero"><div class="detail-icon" style="background:${cardColorForCategory(r.category)};">${icon(r,64)}</div><div><small>${esc(r.formatted_number)} · ${esc(catLabel(r.category))}</small><h2>${esc(name(r))}</h2></div></div>${detailDesc}<div class="detail-formula">${r.items.map((i,index)=>`<span class="detail-ingredient">${r.requires_order?`<span class="detail-step">${index+1}</span>`:''}${icon(ingredientFor(i),28)}<span class="detail-ing-name">${esc(name(ingredientFor(i)))}</span><b class="detail-ratio">×${i.ratio}</b></span>`).join('<span class="detail-plus">＋</span>')}</div>${r.requires_order?`<p class="detail-note">${esc(pt('orderBadge'))}</p>`:''}${storyHtml}<div class="detail-actions"><a class="button purple" href="https://game.minibig.pw/ksool/" target="_blank" rel="noopener noreferrer">🎮 K-술 플레이 ${uiIcon('arrowUpRight',16)}</a><button data-bookmark="r:${id}" aria-label="공략 저장" aria-pressed="${bookmarks.has(`r:${id}`)}">${uiIcon('bookmark',18)}</button><button id="share-recipe" aria-label="공략 링크 공유">${uiIcon('share',18)}</button><button id="write-related" aria-label="팁 남기기">${uiIcon('plus',18)}</button></div>${related.length?`<h3 class="detail-subheading">팁 ${related.length}</h3>${related.map(p=>`<div class="detail-tips"><h4>${esc(p.title)}</h4><p>${renderBodyWithSafeHelpLinks(p.body)}</p></div>`).join('')}`:''}`;
+    $('#recipe-detail').innerHTML=`<div class="detail-hero"><div class="detail-icon" style="background:${cardColorForCategory(r.category)};">${icon(r,64)}</div><div><small>${esc(r.formatted_number)} · ${esc(catLabel(r.category))}</small><h2>${esc(name(r))}</h2></div></div>${detailDesc}<div class="detail-formula">${r.items.map((i,index)=>`<span class="detail-ingredient">${r.requires_order?`<span class="detail-step">${index+1}</span>`:''}${icon(ingredientFor(i),28)}<span class="detail-ing-name">${esc(name(ingredientFor(i)))}</span><b class="detail-ratio">×${i.ratio}</b></span>`).join('<span class="detail-plus">＋</span>')}</div>${r.requires_order?`<p class="detail-note">${esc(pt('orderBadge'))}</p>`:''}${storyHtml}<div class="detail-actions"><a class="button purple" href="${playGameUrl}" target="_blank" rel="noopener noreferrer">${playGameLabel} ${uiIcon('arrowUpRight',16)}</a><button data-bookmark="r:${id}" aria-label="공략 저장" aria-pressed="${bookmarks.has(`r:${id}`)}">${uiIcon('bookmark',18)}</button><button id="share-recipe" aria-label="공략 링크 공유">${uiIcon('share',18)}</button><button id="write-related" aria-label="팁 남기기">${uiIcon('plus',18)}</button></div>${related.length?`<h3 class="detail-subheading">팁 ${related.length}</h3>${related.map(p=>`<div class="detail-tips"><h4>${esc(p.title)}</h4><p>${renderBodyWithSafeHelpLinks(p.body)}</p></div>`).join('')}`:''}`;
     bindCardActions($('#recipe-detail'));
     $('#share-recipe').onclick=()=>shareLink(new URL(`#recipe=${id}`,location.href).href,`${name(r)} 조합 공략 · 조합소`);
     $('#write-related').onclick=()=>openCompose(id);
@@ -2287,7 +2343,7 @@
     openDialog($('#compose-dialog'));
   }
   function addCompositionRow() {
-    if($$('.composition-row').length>=4){toast('게임 룰: 재료는 최대 4종류까지 넣을 수 있어요.');return;}
+    if($$('.composition-row').length>=6){toast('게임 룰: 재료는 최대 6종류까지 넣을 수 있어요.');return;}
     const avail = getAvailableIngredients();
     const row=document.createElement('div');row.className='composition-row';
     row.innerHTML=`<select class="base-select" aria-label="조합 재료" required><option value="">재료 선택</option>${data.ingredients_base.filter(i=>avail.has(i.ingredient_id)).map(i=>`<option value="${i.ingredient_id}">${esc(name(i))}</option>`).join('')}</select><select class="detail-select" aria-label="상세 재료"><option value="">기본</option></select><input type="number" aria-label="재료 개수" min="1" max="10" value="1" required><button type="button" aria-label="이 재료 삭제">×</button>`;

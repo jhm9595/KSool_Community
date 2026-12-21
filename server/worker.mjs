@@ -40,7 +40,7 @@ const now=()=>Date.now();
 const cursor=(raw)=>{if(!raw)return [Number.MAX_SAFE_INTEGER,'~'];const [time,...id]=raw.split('|');return [Number(time)||Number.MAX_SAFE_INTEGER,id.join('|')||'~'];};
 export function normalizeItems(input, gameId='ksool'){
   const { ingredientMap, detailMap } = getCatalogCtx(gameId);
-  if(!Array.isArray(input)||input.length<2||input.length>4)throw problem('게임 룰: 재료는 2~4종류까지 넣을 수 있습니다');
+  if(!Array.isArray(input)||input.length<2||input.length>6)throw problem('게임 룰: 재료는 2~6종류까지 넣을 수 있습니다');
   const seen=new Set();
   const items=input.map(i=>{
     if(!i||!Number.isInteger(i.ingredient_id)||!ingredientMap.has(i.ingredient_id)||!Number.isInteger(i.ratio)||i.ratio<1||i.ratio>10)throw problem('재료·개수(1~10) 확인');

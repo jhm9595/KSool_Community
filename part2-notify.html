@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <!-- Google tag (GTM-NLFM5H5J / GA4 564332931) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var m = String(window.location.pathname || '').toLowerCase().match(/^\/(ksool|kanju|kdessert|kgimbap|kdrink|kfood)(?:\/|$)/);
+      var gid = m ? m[1] : 'ksool';
+      window.dataLayer.push({ app_section: 'community', game_id: gid });
+      gtag('set', 'user_properties', { app_section: 'community', game_id: gid });
+    })();
+    gtag('js', new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLFM5H5J"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>K-술 2탄 (K-안주 · K-디저트) 사전 알림 신청 — 조합소</title>

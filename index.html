@@ -2,12 +2,19 @@
 <html lang="ko" translate="yes">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLFM5H5J"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+    (function(){
+      var m = (location.pathname || '').match(/^\/(ksool|kanju|kdessert|kgimbap)(?:\/|$)/);
+      var gid = m ? m[1] : 'ksool';
+      window.dataLayer.push({ app_section: 'community', game_id: gid });
+      gtag('js', new Date());
+      gtag('set', { app_section: 'community', game_id: gid });
+      gtag('set', 'user_properties', { app_section: 'community', game_id: gid });
+    })();
   </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLFM5H5J"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="K-술 플레이어를 위한 조합 공략집. 재료와 비율을 찾아보고 나만의 발견을 나눠보세요.">
@@ -83,7 +90,7 @@
     </div>
   </header>
   <main class="page">
-    <section class="compact-banner" aria-label="조합 공략"><div><span class="banner-kicker">K-SOOL MIX CLUB</span><h1>조합, 한눈에.</h1></div><div class="banner-icons" aria-hidden="true"><span data-art="101"></span><b>＋</b><span data-art="102"></span><b>＝</b><span id="hero-recipe-icon"></span></div><span class="banner-count"><b id="recipe-total">99</b> RECIPES</span></section>
+    <section class="compact-banner" aria-label="조합 공략"><div><span class="banner-kicker">K-SOOL MIX CLUB</span><h1>조합, 한눈에.</h1></div><div class="banner-icons" aria-hidden="true"><span data-art="101"></span><b>＋</b><span data-art="102"></span><b>＝</b><span id="hero-recipe-icon"></span></div><span class="banner-count"><b id="recipe-total">135</b> RECIPES</span></section>
     <div class="content-layout" id="browse">
       <section class="main-content" aria-labelledby="list-title">
         <h2 id="list-title" class="visually-hidden">조합소 콘텐츠</h2>

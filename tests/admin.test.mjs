@@ -64,13 +64,23 @@ test('admin RBAC, prompt generator, and game-rule validation work end-to-end', a
     });
     assert.equal(modUpdateFail.status, 403);
 
-    // 3. Game-rule validation: >4 slots rejected
+    // 3. Game-rule validation: up to 6 slots allowed, >6 slots rejected
+    assert.equal(normalizeItems([
+      { ingredient_id: 101, ratio: 1 },
+      { ingredient_id: 102, ratio: 1 },
+      { ingredient_id: 103, ratio: 1 },
+      { ingredient_id: 104, ratio: 1 },
+      { ingredient_id: 105, ratio: 1 },
+      { ingredient_id: 201, ratio: 1 }
+    ]).length, 6);
     assert.throws(() => normalizeItems([
       { ingredient_id: 101, ratio: 1 },
       { ingredient_id: 102, ratio: 1 },
       { ingredient_id: 103, ratio: 1 },
       { ingredient_id: 104, ratio: 1 },
-      { ingredient_id: 105, ratio: 1 }
+      { ingredient_id: 105, ratio: 1 },
+      { ingredient_id: 201, ratio: 1 },
+      { ingredient_id: 202, ratio: 1 }
     ]));
 
     // 4. Prompt generator works for super admin
