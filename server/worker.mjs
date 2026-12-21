@@ -1,6 +1,6 @@
 import catalogs from './catalogs.mjs';
 
-const VALID_GAMES = new Set(['ksool', 'kanju', 'kdessert', 'kgimbap']);
+const VALID_GAMES = new Set(['ksool', 'kanju', 'kdessert', 'kgimbap', 'kfood']);
 function normalizeGameId(raw) {
   const g = String(raw || '').trim().toLowerCase();
   return VALID_GAMES.has(g) ? g : 'ksool';

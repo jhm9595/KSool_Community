@@ -15,7 +15,8 @@ const GAMES = [
   { id: 'ksool', dirs: [explicitSource || resolve(target, '../KSool_Gemini')] },
   { id: 'kanju', dirs: [resolve(target, '../KAnju_Claude/web'), resolve(target, '../KSool_Gemini/games/kanju')] },
   { id: 'kdessert', dirs: [resolve(target, '../KDessert_Claude/web'), resolve(target, '../KSool_Gemini/games/kdessert')] },
-  { id: 'kgimbap', dirs: [resolve(target, '../KGimbap_Claude/web'), resolve(target, '../KSool_Gemini/games/kgimbap')] }
+  { id: 'kgimbap', dirs: [resolve(target, '../KGimbap_Claude/web'), resolve(target, '../KSool_Gemini/games/kgimbap')] },
+  { id: 'kfood', dirs: [resolve(target, '../KFood_Claude/web'), resolve(target, '../KSool_Gemini/games/kfood')] }
 ];
 
 function findSourceDir(dirs) {

@@ -23,11 +23,12 @@
     ksool: { id: 'ksool', kicker: 'K-SOOL MIX CLUB', short: { ko: 'K-술', en: 'K-Sool', ja: 'K-酒', 'zh-CN': 'K-酒', 'zh-TW': 'K-酒', fr: 'K-Sool', es: 'K-Sool' } },
     kanju: { id: 'kanju', kicker: 'K-ANJU MIX CLUB', short: { ko: 'K-안주', en: 'K-Anju', ja: 'K-おつまみ', 'zh-CN': 'K-下酒菜', 'zh-TW': 'K-下酒菜', fr: 'K-Anju', es: 'K-Anju' } },
     kdessert: { id: 'kdessert', kicker: 'K-DESSERT MIX CLUB', short: { ko: 'K-디저트', en: 'K-Dessert', ja: 'K-デザート', 'zh-CN': 'K-甜点', 'zh-TW': 'K-甜點', fr: 'K-Dessert', es: 'K-Dessert' } },
-    kgimbap: { id: 'kgimbap', kicker: 'K-GIMBAP MIX CLUB', short: { ko: 'K-김밥', en: 'K-Gimbap', ja: 'K-キンパ', 'zh-CN': 'K-紫菜包饭', 'zh-TW': 'K-紫菜包飯', fr: 'K-Gimbap', es: 'K-Gimbap' } }
+    kgimbap: { id: 'kgimbap', kicker: 'K-GIMBAP MIX CLUB', short: { ko: 'K-김밥', en: 'K-Gimbap', ja: 'K-キンパ', 'zh-CN': 'K-紫菜包饭', 'zh-TW': 'K-紫菜包飯', fr: 'K-Gimbap', es: 'K-Gimbap' } },
+    kfood: { id: 'kfood', kicker: 'K-FOOD MIX CLUB', short: { ko: 'K-음식', en: 'K-Food', ja: 'K-フード', 'zh-CN': 'K-韩食', 'zh-TW': 'K-韓食', fr: 'K-Food', es: 'K-Food' } }
   };
   const detectGameId = () => {
     try {
-      const m = location.pathname.match(/^\/(ksool|kanju|kdessert|kgimbap)(?:\/|$)/);
+      const m = location.pathname.match(/^\/(ksool|kanju|kdessert|kgimbap|kfood)(?:\/|$)/);
       if (m) return m[1];
       const qp = new URLSearchParams(location.search).get('game');
       if (qp && GAME_PROFILES[qp]) return qp;
@@ -990,6 +991,28 @@
     }
   }
   const UPDATE_LOGS = [
+    {
+      version: 'v3.2',
+      date: '2026-12-22',
+      title: {
+        ko: '[운영자 패치노트] K-음식 밥상(65종) 커뮤니티 합류 & 5종 시리즈 통합',
+        en: '[Patch Notes] K-Food Table (65 Recipes) Joins the 5-Game Community Portal',
+        ja: '[パッチノート] K-フード食卓（65種）コミュニティ追加＆5作品統合',
+        'zh-CN': '[更新日志] K-韩食餐桌（65种）加入社区站，全5款系列整合',
+        'zh-TW': '[更新日誌] K-韓食餐桌（65種）加入社群站，全5款系列整合',
+        fr: '[Notes de mise à jour] K-Food Table (65 recettes) rejoint le portail des 5 jeux',
+        es: '[Notas de parche] K-Food Table (65 recetas) se suma al portal de 5 juegos'
+      },
+      body: {
+        ko: '• 미니빅 스튜디오 5번째 K-푸드 시리즈 K-음식(65종, 121종 재료) 도감과 스테이지 공략을 커뮤니티 사이트(/kfood/)에서 바로 볼 수 있습니다.\n• K-술(99종)·K-안주(75종)·K-디저트(79종)·K-김밥(79종)·K-음식(65종) 각 게임별 커스텀 캘리그라피 로고와 동적 카테고리 필터를 적용했습니다.\n• 비주류 음료 36종은 전체이용가 K-Drink 에디션으로 분리됨에 따라 K-술 도감을 최신 99종 기준으로 재정비했습니다.',
+        en: '• Added K-Food Table (65 recipes, 121 ingredients) to the community portal (/kfood/) alongside K-Sool, K-Anju, K-Dessert, and K-Gimbap.\n• Applied matching calligraphy logos and dynamic per-game category filters across all 5 titles.\n• Aligned the K-Sool catalog to 99 recipes following the separation of 36 non-alcoholic drinks into K-Drink.',
+        ja: '• 第5作「K-フード食卓（65種・材料121種）」の図鑑とステージ攻略をコミュニティサイト（/kfood/）に追加しました。\n• 全5作品に統一カリグラフィーロゴとゲーム別カテゴリフィルターを適用しました。\n• ノンアルコールドリンク36種のK-Drink分離に合わせ、K-酒図鑑を最新99種に整備しました。',
+        'zh-CN': '• 社区站新增第 5 款作品「K-韩食餐桌（65种配方、121种材料）」图鉴与关卡攻略（/kfood/）。\n• 为全部 5 款游戏统一应用手写书法 Logo 及各游戏专属分类筛选。\n• 随 36 款无醇饮品独立至 K-Drink，K-酒图鉴同步整理为最新 99 种。',
+        'zh-TW': '• 社群站新增第 5 款作品「K-韓食餐桌（65種配方、121種材料）」圖鑑與關卡攻略（/kfood/）。\n• 為全部 5 款遊戲統一套用手寫書法 Logo 及各遊戲專屬分類篩選。\n• 隨 36 款無醇飲品獨立至 K-Drink，K-酒圖鑑同步整理為最新 99 種。',
+        fr: '• Ajout de K-Food Table (65 recettes, 121 ingrédients) sur le portail (/kfood/) aux côtés des 4 autres jeux.\n• Logos calligraphiques assortis et filtres de catégories dynamiques sur les 5 titres.\n• Catalogue K-Sool réaligné sur 99 recettes suite au transfert des 36 boissons sans alcool vers K-Drink.',
+        es: '• Se añadió K-Food Table (65 recetas, 121 ingredientes) al portal (/kfood/) junto a los otros 4 juegos.\n• Logos caligráficos a juego y filtros de categorías dinámicos para los 5 títulos.\n• Catálogo de K-Sool alineado a 99 recetas tras mover las 36 bebidas sin alcohol a K-Drink.'
+      }
+    },
     {
       version: 'v3.1',
       date: '2026-12-20',
@@ -2169,8 +2192,9 @@
     }
 
     // Default: 'recipes' or 'saved'
+    const hasKDrinkCat = recipes.some(r => r.category === 'K-음료');
     const cats = GAME_ID === 'ksool'
-      ? ['전체', '기초 재료', 'K-음료', '과일·편의점', '소맥·폭탄주', '막걸리', '특산 명주']
+      ? ['전체', '기초 재료', ...(hasKDrinkCat ? ['K-음료'] : []), '과일·편의점', '소맥·폭탄주', '막걸리', '특산 명주']
       : ['전체', ...new Set(recipes.map(r => r.category).filter(Boolean))];
     root.innerHTML = `
       ${progressSyncMarkup()}

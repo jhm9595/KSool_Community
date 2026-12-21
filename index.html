@@ -6,7 +6,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     (function(){
-      var m = (location.pathname || '').match(/^\/(ksool|kanju|kdessert|kgimbap)(?:\/|$)/);
+      var m = (location.pathname || '').match(/^\/(ksool|kanju|kdessert|kgimbap|kfood)(?:\/|$)/);
       var gid = m ? m[1] : 'ksool';
       window.dataLayer.push({ app_section: 'community', game_id: gid });
       gtag('js', new Date());
@@ -71,6 +71,7 @@
           <option value="kanju">🍢 K-안주</option>
           <option value="kdessert">🍡 K-디저트</option>
           <option value="kgimbap">🍙 K-김밥</option>
+          <option value="kfood">🍲 K-음식</option>
         </select>
         <select id="portal-lang-select" aria-label="Language" class="lang-select">
           <option value="ko">한국어</option>
@@ -90,7 +91,7 @@
     </div>
   </header>
   <main class="page">
-    <section class="compact-banner" aria-label="조합 공략"><div><span class="banner-kicker">K-SOOL MIX CLUB</span><h1>조합, 한눈에.</h1></div><div class="banner-icons" aria-hidden="true"><span data-art="101"></span><b>＋</b><span data-art="102"></span><b>＝</b><span id="hero-recipe-icon"></span></div><span class="banner-count"><b id="recipe-total">135</b> RECIPES</span></section>
+    <section class="compact-banner" aria-label="조합 공략"><div><span class="banner-kicker">K-SOOL MIX CLUB</span><h1>조합, 한눈에.</h1></div><div class="banner-icons" aria-hidden="true"><span data-art="101"></span><b>＋</b><span data-art="102"></span><b>＝</b><span id="hero-recipe-icon"></span></div><span class="banner-count"><b id="recipe-total">99</b> RECIPES</span></section>
     <div class="content-layout" id="browse">
       <section class="main-content" aria-labelledby="list-title">
         <h2 id="list-title" class="visually-hidden">조합소 콘텐츠</h2>
