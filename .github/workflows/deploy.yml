@@ -44,6 +44,7 @@ jobs:
             --source . \
             --region us-central1 \
             --project ksool-web-game \
-            --set-env-vars "ADMIN_EMAILS=jhm9595@gmail.com" \
+            --set-env-vars "ADMIN_EMAILS=jhm9595@gmail.com,SNAPSHOT_BUCKET=ksool-community-data" \
+            --max-instances 1 \
             --allow-unauthenticated \
             --quiet

@@ -75,3 +75,11 @@ npx wrangler d1 export ksool-community --remote --output community-backup.sql
 ```
 
 이 파일은 사용자 게시글을 포함하므로 공개 dist에 넣지 마세요. 로컬 DB는 서버를 정지한 뒤 `.data/community.sqlite`를 별도로 보관합니다.
+
+## 운영 데이터 보관 (Cloud Run)
+
+Cloud Run 컨테이너의 디스크(`/tmp`)는 배포·재시작 때 비워집니다. 그래서 서버는 글·댓글·투표·신고·공지·운영자 권한이 바뀔 때마다 SQLite 사본을 Cloud Storage 버킷(`SNAPSHOT_BUCKET`, 운영 값 `ksool-community-data`)의 `community.sqlite`로 올리고, 뜰 때 그 사본을 되살립니다(`server/persist.mjs`).
+
+- 인스턴스는 1개로 고정합니다(`--max-instances 1`). 여러 개가 뜨면 사본이 서로 덮어씁니다.
+- 사본을 내려받지 못하면 서버는 빈 DB로 뜨지 않고 시작을 멈춥니다(빈 DB가 사본을 덮어쓰지 않게).
+- `SNAPSHOT_BUCKET`이 없으면 보관하지 않습니다(로컬 개발은 `.data/community.sqlite`가 그대로 남습니다).

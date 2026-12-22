@@ -4,7 +4,9 @@ import { dirname,join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_AFFILIATE_PARTNERS } from './default-affiliates.mjs';
 
-export function openDatabase(path){
+export function openDatabase(path,{onWrite=null}={}){
+  // rate_limits 는 요청마다 바뀌는 임시 표라 보관 대상에서 뺀다
+  const noteWrite=(sql,changes)=>{if(onWrite&&changes>0&&!/\brate_limits\b/i.test(sql))onWrite();};
   if(path!==':memory:')mkdirSync(dirname(path),{recursive:true});
   const sqlite=new DatabaseSync(path);
   sqlite.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
@@ -37,7 +39,7 @@ export function openDatabase(path){
     }
   }
   function statement(sql,args=[]){
-    return {sql,args,bind(...values){return statement(sql,values);},async first(){return sqlite.prepare(sql).get(...args)||null;},async all(){return {results:sqlite.prepare(sql).all(...args)};},async run(){const r=sqlite.prepare(sql).run(...args);return {success:true,meta:{changes:Number(r.changes)}};}};
+    return {sql,args,bind(...values){return statement(sql,values);},async first(){return sqlite.prepare(sql).get(...args)||null;},async all(){return {results:sqlite.prepare(sql).all(...args)};},async run(){const r=sqlite.prepare(sql).run(...args);noteWrite(sql,Number(r.changes));return {success:true,meta:{changes:Number(r.changes)}};}};
   }
-  return {prepare:sql=>statement(sql),async batch(statements){sqlite.exec('BEGIN IMMEDIATE');try{const results=statements.map(s=>({success:true,meta:{changes:Number(sqlite.prepare(s.sql).run(...s.args).changes)}}));sqlite.exec('COMMIT');return results;}catch(e){sqlite.exec('ROLLBACK');throw e;}},close(){sqlite.close();}};
+  return {prepare:sql=>statement(sql),async batch(statements){sqlite.exec('BEGIN IMMEDIATE');try{const results=statements.map(s=>({success:true,meta:{changes:Number(sqlite.prepare(s.sql).run(...s.args).changes)}}));sqlite.exec('COMMIT');statements.forEach((s,i)=>noteWrite(s.sql,results[i].meta.changes));return results;}catch(e){sqlite.exec('ROLLBACK');throw e;}},snapshotTo(file){sqlite.exec(`VACUUM INTO '${String(file).replace(/'/g,"''")}'`);},close(){sqlite.close();}};
 }

@@ -4,10 +4,19 @@ import { resolve,extname,sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleApi } from './worker.mjs';
 import { openDatabase } from './sqlite.mjs';
+import { createSnapshotStore } from './persist.mjs';
 const root=resolve(fileURLToPath(new URL('../dist/',import.meta.url)));
 const port=Number(process.env.PORT||8766);
 const listenHost=process.env.HOST||(process.env.K_SERVICE?'0.0.0.0':'127.0.0.1');
-const db=openDatabase(process.env.DB_PATH||fileURLToPath(new URL('../.data/community.sqlite',import.meta.url)));
+const dbPath=process.env.DB_PATH||fileURLToPath(new URL('../.data/community.sqlite',import.meta.url));
+// 컨테이너 디스크는 배포·재시작 때 비워진다. 보관해 둔 사본을 먼저 되살리고, 바뀔 때마다 다시 올린다.
+const snapshots=createSnapshotStore({bucket:process.env.SNAPSHOT_BUCKET||'',dir:process.env.SNAPSHOT_DIR||''});
+if(snapshots.enabled){
+  try{const r=await snapshots.restore(dbPath);console.log(r.restored?`[persist] restored ${r.bytes} bytes from ${snapshots.label}`:`[persist] no snapshot yet at ${snapshots.label}`);}
+  catch(e){console.error(`[persist] restore failed, refusing to start with an empty database: ${e.message}`);process.exit(1);}
+}
+const db=openDatabase(dbPath,{onWrite:()=>snapshots.schedule()});
+snapshots.attach(db);
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8'};
 const isAllowedHost=(host)=>{
   if(!host)return false;
@@ -71,5 +80,5 @@ const server=createServer(async(req,res)=>{
 });
 server.listen(port,listenHost,()=>console.log(`Community: http://${listenHost}:${port} (persistent SQLite)`));
 setInterval(()=>db.prepare('DELETE FROM rate_limits WHERE window_start<?').bind(Date.now()-600000).run().catch(console.error),600000).unref();
-function shutdown(){server.close(()=>{db.close();process.exit(0);});}
+function shutdown(){server.close(async()=>{await snapshots.flush();db.close();process.exit(0);});setTimeout(async()=>{await snapshots.flush();process.exit(0);},8000).unref();}
 process.on('SIGINT',shutdown);process.on('SIGTERM',shutdown);
