@@ -1228,6 +1228,7 @@
       canAdmin('suggestions') ? { id: 'suggestions', label: `🧪 추천 조합 (${adminData.gameSuggestions.length + adminData.suggestions.length})` } : null,
       canAdmin('updates') ? { id: 'updates', label: `📢 공지 관리 (${adminData.updates.length})` } : null,
       (canAdmin('affiliates') || canAdmin('updates')) ? { id: 'affiliates', label: `🤝 제휴 후원 (${adminData.affiliates.length})` } : null,
+      isSuperAdmin ? { id: 'rankings', label: `🏆 랭킹 기록 (${(tycoonRankings.TIME_ATTACK || []).length + (tycoonRankings.INFINITE || []).length})` } : null,
       isSuperAdmin ? { id: 'analytics', label: '📊 GA4 통계' } : null,
       isSuperAdmin ? { id: 'roles', label: `👥 운영자 권한 (${adminData.roles.length})` } : null
     ].filter(Boolean);
@@ -1391,6 +1392,28 @@
           </div>
         </section>
       `;
+    } else if (activeAdminTab === 'rankings' && isSuperAdmin) {
+      const rankSection = (mode, title) => {
+        const rows = tycoonRankings[mode] || [];
+        return `
+        <section class="neo-panel">
+          <div class="neo-panel-head"><h3>${title} (${rows.length})</h3></div>
+          <div class="admin-list">
+            ${rows.length ? rows.map((r, i) => `
+              <div class="admin-row">
+                <div class="admin-row-main">
+                  <strong>${i + 1}위 · ${esc(r.badge_emoji || '')} ${esc(r.player_name || '')}</strong>
+                  <small>서빙 ${Number(r.served_count) || 0} · 매출 ${(Number(r.total_earnings) || 0).toLocaleString()} · 최대 콤보 ${Number(r.max_combo) || 0} · W${Number(r.max_wave) || 1} · ${esc(String(r.created_at || '').slice(0, 10))}</small>
+                </div>
+                <div class="admin-row-actions">
+                  <button type="button" class="admin-btn is-danger" data-admin-rank-delete="${esc(String(r.id))}" data-rank-label="${esc(r.player_name || '')} (서빙 ${Number(r.served_count) || 0})">삭제</button>
+                </div>
+              </div>
+            `).join('') : '<p style="margin:0;font-size:12px;color:var(--muted);">등록된 기록이 없습니다.</p>'}
+          </div>
+        </section>`;
+      };
+      bodyHtml = rankSection('TIME_ATTACK', '⏱️ 타임어택 기록') + rankSection('INFINITE', '♾️ 무한모드 기록');
     } else if (activeAdminTab === 'analytics' && isSuperAdmin) {
       bodyHtml = `<div id="ga-charts-mount"></div>`;
     } else if (activeAdminTab === 'roles' && isSuperAdmin) {
@@ -1482,6 +1505,17 @@
       const { error } = await sbClient.from('ksool_suggestions').delete().eq('suggestion_key', b.dataset.adminGsugDelete);
       if (error) { toast(error.message); return; }
       toast('게임 추천 조합 삭제 완료'); await loadRemoteGameData(); await loadAdminData();
+    });
+    $$('[data-admin-rank-delete]', root).forEach(b => b.onclick = async () => {
+      if (!sbClient) return;
+      const rankId = Number(b.dataset.adminRankDelete);
+      if (!Number.isFinite(rankId)) return;
+      if (!confirm(`랭킹 기록 "${b.dataset.rankLabel}"을(를) 삭제할까요? 되돌릴 수 없습니다.`)) return;
+      b.disabled = true;
+      const { data: gone, error } = await sbClient.from('ksool_tycoon_leaderboard').delete().eq('id', rankId).select('id');
+      if (error) { toast(error.message); b.disabled = false; return; }
+      if (!gone || !gone.length) { toast('삭제 권한이 없거나 이미 지워진 기록입니다'); b.disabled = false; return; }
+      toast('랭킹 기록 삭제 완료'); await loadRemoteGameData(); render();
     });
     $$('[data-admin-delete-update]', root).forEach(b => b.onclick = async () => {
       try { await adminApi(`/admin/updates/${encodeURIComponent(b.dataset.adminDeleteUpdate)}`, { method: 'DELETE' }); toast('공지 삭제 완료'); await loadRemoteGameData(); await loadAdminData(); } catch (e) { toast(e.message); }

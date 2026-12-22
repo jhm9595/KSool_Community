@@ -549,15 +549,10 @@ dialog.is-closing {
 }
 
 @media(max-width:960px) {
+  /* 좁은 화면: 가로 스크롤 대신 줄바꿈 (마우스로는 끌 수 없어 뒤쪽 언어가 잘려 보였다) */
   .content-lang-bar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 2px;
-  }
-  .content-lang-bar::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    overflow-x: visible;
   }
   .content-lang-pill {
     flex: 0 0 auto;
