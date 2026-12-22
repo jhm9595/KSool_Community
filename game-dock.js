@@ -4,7 +4,7 @@
   const close=document.getElementById('close-game-dock');
   const frame=document.getElementById('game-frame');
   const extLink=document.getElementById('game-external-link');
-  const activeGame=(location.pathname.match(/^\/(ksool|kanju|kdessert|kgimbap|kfood)(?:\/|$)/)||[])[1]||'ksool';
+  const activeGame=(location.pathname.match(/^\/(ksool|kanju|kdessert|kgimbap|kfood|kdrink)(?:\/|$)/)||[])[1]||'ksool';
   const gameUrl=`https://game.minibig.pw/${activeGame}/`;
   if(frame && frame.src!==gameUrl) frame.src=gameUrl;
   if(extLink) extLink.href=gameUrl;

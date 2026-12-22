@@ -29,7 +29,7 @@ const server=createServer(async(req,res)=>{
       const suffix=url.pathname==='/ksool'?'':url.pathname.startsWith('/ksool/')?url.pathname.slice(6):url.pathname;
       res.writeHead(301,{Location:`https://community.minibig.pw/ksool${suffix||'/'}${url.search}`});res.end();return;
     }
-    const gameMatch=url.pathname.match(/^\/(ksool|kanju|kdessert|kgimbap|kfood)(?:\/(.*))?$/);
+    const gameMatch=url.pathname.match(/^\/(ksool|kanju|kdessert|kgimbap|kfood|kdrink)(?:\/(.*))?$/);
     if(gameMatch&&!url.pathname.startsWith(`/${gameMatch[1]}/`)){
       res.writeHead(301,{Location:`/${gameMatch[1]}/${url.search}`});res.end();return;
     }

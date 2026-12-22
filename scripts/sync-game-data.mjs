@@ -16,11 +16,13 @@ const GAMES = [
   { id: 'kanju', dirs: [resolve(target, '../KAnju_Claude/web'), resolve(target, '../KSool_Gemini/games/kanju')] },
   { id: 'kdessert', dirs: [resolve(target, '../KDessert_Claude/web'), resolve(target, '../KSool_Gemini/games/kdessert')] },
   { id: 'kgimbap', dirs: [resolve(target, '../KGimbap_Claude/web'), resolve(target, '../KSool_Gemini/games/kgimbap')] },
-  { id: 'kfood', dirs: [resolve(target, '../KFood_Claude/web'), resolve(target, '../KSool_Gemini/games/kfood')] }
+  { id: 'kfood', dirs: [resolve(target, '../KFood_Claude/web'), resolve(target, '../KSool_Gemini/games/kfood')] },
+  { id: 'kdrink', dataSubdir: 'kdrink', assetSubdir: 'kdrink', dirs: [explicitSource || resolve(target, '../KSool_Gemini'), resolve(target, '../KSool_Gemini_wt_kdrink')] }
 ];
 
-function findSourceDir(dirs) {
-  return dirs.find(d => d && existsSync(resolve(d, 'data/recipes.json'))) || null;
+function findSourceDir(dirs, dataSubdir = '') {
+  const rel = dataSubdir ? `data/${dataSubdir}/recipes.json` : 'data/recipes.json';
+  return dirs.find(d => d && existsSync(resolve(d, rel))) || null;
 }
 
 const ksoolSource = findSourceDir(GAMES[0].dirs);
@@ -29,15 +31,16 @@ if (!ksoolSource) {
   process.exit(0);
 }
 
-async function syncGame(gameId, source) {
+async function syncGame(gameId, source, opts = {}) {
+  const dataDir = opts.dataSubdir ? resolve(source, 'data', opts.dataSubdir) : resolve(source, 'data');
   const bundle = {};
   for (const name of ['recipes', 'recipe_ingredients', 'ingredients_base', 'ingredients_detail', 'categories']) {
     bundle[name] = JSON.parse(
-      (await readFile(resolve(source, 'data', `${name}.json`), 'utf8')).replace(/^\uFEFF/, '')
+      (await readFile(resolve(dataDir, `${name}.json`), 'utf8')).replace(/^\uFEFF/, '')
     );
   }
   for (const optName of ['stages', 'theme']) {
-    const optPath = resolve(source, 'data', `${optName}.json`);
+    const optPath = resolve(dataDir, `${optName}.json`);
     if (existsSync(optPath)) {
       bundle[optName] = JSON.parse((await readFile(optPath, 'utf8')).replace(/^\uFEFF/, ''));
     }
@@ -88,8 +91,15 @@ async function syncGame(gameId, source) {
   await writeFile(resolve(gameAssetsDir, 'game-i18n.js'), gameI18nJs, 'utf8');
   await writeFile(resolve(gameAssetsDir, 'game-links.js'), gameLinksJs, 'utf8');
   await copyFile(resolve(source, 'src/js/services/PixelIconRegistry.js'), resolve(gameAssetsDir, 'game-icons.js'));
-  for (const assetFile of ['app_logo.png', 'favicon-32x32.png', 'favicon.png', 'app_icon_192.png']) {
-    const srcAsset = resolve(source, 'assets', assetFile);
+  const assetMap = opts.assetSubdir
+    ? [
+        ['app_logo.png', resolve(source, 'assets', opts.assetSubdir, 'icon-192.png')],
+        ['favicon-32x32.png', resolve(source, 'assets', opts.assetSubdir, 'favicon-32x32.png')],
+        ['favicon.png', resolve(source, 'assets', opts.assetSubdir, 'favicon-32x32.png')],
+        ['app_icon_192.png', resolve(source, 'assets', opts.assetSubdir, 'icon-192.png')]
+      ]
+    : ['app_logo.png', 'favicon-32x32.png', 'favicon.png', 'app_icon_192.png'].map(f => [f, resolve(source, 'assets', f)]);
+  for (const [assetFile, srcAsset] of assetMap) {
     const dstAsset = resolve(gameAssetsDir, assetFile);
     if (gameId !== 'ksool' && assetFile === 'app_logo.png' && existsSync(dstAsset)) continue;
     if (existsSync(srcAsset)) await copyFile(srcAsset, dstAsset);
@@ -117,12 +127,12 @@ async function syncGame(gameId, source) {
 const catalogs = {};
 const summary = [];
 for (const game of GAMES) {
-  const src = findSourceDir(game.dirs);
+  const src = findSourceDir(game.dirs, game.dataSubdir);
   if (!src) {
     console.warn(`[sync-game-data] Skipping ${game.id}: source not found`);
     continue;
   }
-  const cat = await syncGame(game.id, src);
+  const cat = await syncGame(game.id, src, game);
   catalogs[game.id] = cat;
   summary.push(`${game.id}:${cat.recipes.length}`);
 }

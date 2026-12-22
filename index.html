@@ -6,7 +6,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     (function(){
-      var m = (location.pathname || '').match(/^\/(ksool|kanju|kdessert|kgimbap|kfood)(?:\/|$)/);
+      var m = (location.pathname || '').match(/^\/(ksool|kanju|kdessert|kgimbap|kfood|kdrink)(?:\/|$)/);
       var gid = m ? m[1] : 'ksool';
       window.dataLayer.push({ app_section: 'community', game_id: gid });
       gtag('js', new Date());
@@ -72,6 +72,7 @@
           <option value="kdessert">🍡 K-디저트</option>
           <option value="kgimbap">🍙 K-김밥</option>
           <option value="kfood">🍲 K-음식</option>
+          <option value="kdrink">🥤 K-음료</option>
         </select>
         <select id="portal-lang-select" aria-label="Language" class="lang-select">
           <option value="ko">한국어</option>

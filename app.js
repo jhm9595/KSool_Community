@@ -24,11 +24,12 @@
     kanju: { id: 'kanju', kicker: 'K-ANJU MIX CLUB', short: { ko: 'K-안주', en: 'K-Anju', ja: 'K-おつまみ', 'zh-CN': 'K-下酒菜', 'zh-TW': 'K-下酒菜', fr: 'K-Anju', es: 'K-Anju' } },
     kdessert: { id: 'kdessert', kicker: 'K-DESSERT MIX CLUB', short: { ko: 'K-디저트', en: 'K-Dessert', ja: 'K-デザート', 'zh-CN': 'K-甜点', 'zh-TW': 'K-甜點', fr: 'K-Dessert', es: 'K-Dessert' } },
     kgimbap: { id: 'kgimbap', kicker: 'K-GIMBAP MIX CLUB', short: { ko: 'K-김밥', en: 'K-Gimbap', ja: 'K-キンパ', 'zh-CN': 'K-紫菜包饭', 'zh-TW': 'K-紫菜包飯', fr: 'K-Gimbap', es: 'K-Gimbap' } },
-    kfood: { id: 'kfood', kicker: 'K-FOOD MIX CLUB', short: { ko: 'K-음식', en: 'K-Food', ja: 'K-フード', 'zh-CN': 'K-韩食', 'zh-TW': 'K-韓食', fr: 'K-Food', es: 'K-Food' } }
+    kfood: { id: 'kfood', kicker: 'K-FOOD MIX CLUB', short: { ko: 'K-음식', en: 'K-Food', ja: 'K-フード', 'zh-CN': 'K-韩食', 'zh-TW': 'K-韓食', fr: 'K-Food', es: 'K-Food' } },
+    kdrink: { id: 'kdrink', kicker: 'K-DRINK MIX CLUB', short: { ko: 'K-음료', en: 'K-Drink', ja: 'K-ドリンク', 'zh-CN': 'K-饮品', 'zh-TW': 'K-飲品', fr: 'K-Drink', es: 'K-Drink' } }
   };
   const detectGameId = () => {
     try {
-      const m = location.pathname.match(/^\/(ksool|kanju|kdessert|kgimbap|kfood)(?:\/|$)/);
+      const m = location.pathname.match(/^\/(ksool|kanju|kdessert|kgimbap|kfood|kdrink)(?:\/|$)/);
       if (m) return m[1];
       const qp = new URLSearchParams(location.search).get('game');
       if (qp && GAME_PROFILES[qp]) return qp;
